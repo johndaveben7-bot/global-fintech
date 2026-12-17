@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Global Fintech</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+<div class="admin-shell" id="admin-dashboard">
+
+    <aside class="admin-sidebar">
+        <a href="../index.html" class="admin-brand">
+            <span class="admin-brand-icon">G</span>
+            <span>GLOBAL <strong>FINTECH</strong></span>
+        </a>
+
+        <div class="admin-profile">
+            <div class="admin-avatar">AD</div>
+            <div>
+                <strong>Administrator</strong>
+                <small>Demo Admin Account</small>
+            </div>
+        </div>
+
+        <p class="admin-nav-label">ADMINISTRATION</p>
+
+        <nav class="admin-nav">
+            <a href="admin.html" class="active">Overview</a>
+            <a href="dashboard.html">Customer Dashboard</a>
+            <a href="wallets.html">Wallets</a>
+            <a href="transfers.html">Transfers</a>
+            <a href="withdrawals.html">Withdrawals</a>
+            <a href="transactions.html">Transactions</a>
+            <a href="support.html">Customer Support</a>
+        </nav>
+
+        <div class="admin-sidebar-footer">
+            <span class="admin-demo-dot"></span>
+            Demonstration environment
+            <a href="../index.html">Back to homepage</a>
+        </div>
+    </aside>
+
+    <main class="admin-main">
+
+        <header class="admin-topbar">
+            <div>
+                <p class="admin-eyebrow">GLOBAL FINTECH / ADMIN</p>
+                <h1>Admin Overview</h1>
+                <p>Monitor the platform and review administrative requests.</p>
+            </div>
+
+            <div class="admin-topbar-right">
+                <span class="admin-demo-badge">DEMO MODE</span>
+                <div class="admin-top-avatar">AD</div>
+            </div>
+        </header>
+
+        <section class="admin-notice">
+            <strong>Demonstration dashboard</strong>
+            <p>
+                All customers, transactions, statistics and requests on this page
+                are sample data. No real customer accounts or funds are connected.
+            </p>
+        </section>
+
+        <!-- OVERVIEW STATISTICS -->
+        <section class="admin-stats">
+            <article class="admin-stat-card">
+                <span class="admin-stat-label">Demo Customers</span>
+                <strong>2,480</strong>
+                <small>Sample platform figure</small>
+            </article>
+
+            <article class="admin-stat-card">
+                <span class="admin-stat-label">Sample Transactions</span>
+                <strong>8,642</strong>
+                <small>Illustrative record count</small>
+            </article>
+
+            <article class="admin-stat-card">
+                <span class="admin-stat-label">Requests to Review</span>
+                <strong>18</strong>
+                <small>Sample review queue</small>
+            </article>
+
+            <article class="admin-stat-card">
+                <span class="admin-stat-label">Support Tickets</span>
+                <strong>12</strong>
+                <small>Sample support queue</small>
+            </article>
+        </section>
+
+        <!-- CUSTOMER MANAGEMENT -->
+        <section class="admin-section">
+            <div class="admin-section-heading">
+                <div>
+                    <p class="admin-eyebrow">CUSTOMER MANAGEMENT</p>
+                    <h2>Customer Accounts</h2>
+                    <p>Search and review sample customer records.</p>
+                </div>
+            </div>
+
+            <div class="admin-toolbar">
+                <input
+                    type="search"
+                    id="admin-customer-search"
+                    placeholder="Search customer name or email..."
+                >
+
+                <select id="admin-customer-status">
+                    <option value="all">All statuses</option>
+                    <option value="Active">Active</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Under review">Under review</option>
+                </select>
+            </div>
+
+            <div class="admin-table-wrap">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Country</th>
+                            <th>Joined</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-customer-list">
+                        <tr data-status="Active">
+                            <td>
+                                <strong>Alex Morgan</strong>
+                                <small>alex@example.test</small>
+                            </td>
+                            <td>United Kingdom</td>
+                            <td>12 Nov 2026</td>
+                            <td><span class="admin-status active">Active</span></td>
+                            <td><button class="admin-table-btn" data-customer="Alex Morgan" data-email="alex@example.test" data-country="United Kingdom" data-status="Active">Review</button></td>
+                        </tr>
+
+                        <tr data-status="Pending">
+                            <td>
+                                <strong>Taylor Reed</strong>
+                                <small>taylor@example.test</small>
+                            </td>
+                            <td>Canada</td>
+                            <td>18 Nov 2026</td>
+                            <td><span class="admin-status pending">Pending</span></td>
+                            <td><button class="admin-table-btn" data-customer="Taylor Reed" data-email="taylor@example.test" data-country="Canada" data-status="Pending">Review</button></td>
+                        </tr>
+
+                        <tr data-status="Under review">
+                            <td>
+                                <strong>Jordan Blake</strong>
+                                <small>jordan@example.test</small>
+                            </td>
+                            <td>Nigeria</td>
+                            <td>25 Nov 2026</td>
+                            <td><span class="admin-status review">Under review</span></td>
+                            <td><button class="admin-table-btn" data-customer="Jordan Blake" data-email="jordan@example.test" data-country="Nigeria" data-status="Under review">Review</button></td>
+                        </tr>
+
+                        <tr data-status="Active">
+                            <td>
+                                <strong>Casey Parker</strong>
+                                <small>casey@example.test</small>
+                            </td>
+                            <td>Australia</td>
+                            <td>02 Dec 2026</td>
+                            <td><span class="admin-status active">Active</span></td>
+                            <td><button class="admin-table-btn" data-customer="Casey Parker" data-email="casey@example.test" data-country="Australia" data-status="Active">Review</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="admin-empty" id="admin-customer-empty" hidden>
+                No matching customer records.
+            </p>
+
+            <div class="admin-detail-panel" id="admin-customer-detail" hidden>
+                <div>
+                    <h3>Customer Record</h3>
+                    <p id="admin-customer-detail-text"></p>
+                </div>
+                <button type="button" class="admin-close-btn" id="admin-close-customer">Close</button>
+            </div>
+        </section>
+
+        <!-- TRANSACTION MONITORING -->
+        <section class="admin-section">
+            <div class="admin-section-heading">
+                <div>
+                    <p class="admin-eyebrow">FINANCIAL MONITORING</p>
+                    <h2>Recent Transactions</h2>
+                    <p>Review illustrative transaction records.</p>
+                </div>
+                <a href="transactions.html" class="admin-text-link">View transactions</a>
+            </div>
+
+            <div class="admin-table-wrap">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Reference</th>
+                            <th>Customer</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>GF-DEMO-1001</td>
+                            <td>Alex Morgan</td>
+                            <td>Deposit</td>
+                            <td>USD 450.00</td>
+                            <td><span class="admin-status active">Completed</span></td>
+                        </tr>
+                        <tr>
+                            <td>GF-DEMO-1002</td>
+                            <td>Taylor Reed</td>
+                            <td>Transfer</td>
+                            <td>EUR 220.00</td>
+                            <td><span class="admin-status pending">Pending</span></td>
+                        </tr>
+                        <tr>
+                            <td>GF-DEMO-1003</td>
+                            <td>Jordan Blake</td>
+                            <td>Withdrawal</td>
+                            <td>NGN 85,000.00</td>
+                            <td><span class="admin-status active">Completed</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SUPPORT QUEUE -->
+        <section class="admin-section">
+            <div class="admin-section-heading">
+                <div>
+                    <p class="admin-eyebrow">CUSTOMER CARE</p>
+                    <h2>Support Requests</h2>
+                    <p>Review sample customer support requests.</p>
+                </div>
+                <a href="support.html" class="admin-text-link">Open support page</a>
+            </div>
+
+            <div class="admin-ticket-list">
+                <article class="admin-ticket">
+                    <div>
+                        <strong>Unable to access my wallet</strong>
+                        <p>Alex Morgan · Account access · DEMO-TK-001</p>
+                    </div>
+                    <span class="admin-status pending">Open</span>
+                    <button class="admin-table-btn" data-ticket="DEMO-TK-001" data-subject="Unable to access my wallet" data-customer="Alex Morgan">Review</button>
+                </article>
+
+                <article class="admin-ticket">
+                    <div>
+                        <strong>Question about an international transfer</strong>
+                        <p>Taylor Reed · Transfers · DEMO-TK-002</p>
+                    </div>
+                    <span class="admin-status review">In review</span>
+                    <button class="admin-table-btn" data-ticket="DEMO-TK-002" data-subject="Question about an international transfer" data-customer="Taylor Reed">Review</button>
+                </article>
+            </div>
+
+            <div class="admin-detail-panel" id="admin-ticket-detail" hidden>
+                <div>
+                    <h3>Support Request</h3>
+                    <p id="admin-ticket-detail-text"></p>
+                </div>
+                <button type="button" class="admin-close-btn" id="admin-close-ticket">Close</button>
+            </div>
+        </section>
+
+        <!-- BALANCE ADJUSTMENT REVIEW -->
+        <section class="admin-section admin-adjustment-section">
+            <div class="admin-section-heading">
+                <div>
+                    <p class="admin-eyebrow">ADMINISTRATIVE CONTROLS</p>
+                    <h2>Proposed Balance Adjustment</h2>
+                    <p>Create a review request for an authorized finance team.</p>
+                </div>
+            </div>
+
+            <div class="admin-safety-note">
+                <strong>Review required — no funds will be moved.</strong>
+                <p>
+                    This form creates a local preview only. A real adjustment must
+                    be authorized, independently reviewed, recorded in an audit
+                    trail and reconciled against verified financial records.
+                </p>
+            </div>
+
+            <form id="admin-adjustment-form" class="admin-adjustment-form">
+
+                <div class="admin-form-group">
+                    <label for="adjustment-customer">Customer reference</label>
+                    <select id="adjustment-customer" required>
+                        <option value="">Select sample customer</option>
+                        <option value="Alex Morgan">Alex Morgan</option>
+                        <option value="Taylor Reed">Taylor Reed</option>
+                        <option value="Jordan Blake">Jordan Blake</option>
+                        <option value="Casey Parker">Casey Parker</option>
+                    </select>
+                </div>
+
+                <div class="admin-form-row">
+                    <div class="admin-form-group">
+                        <label for="adjustment-type">Adjustment type</label>
+                        <select id="adjustment-type" required>
+                            <option value="">Select type</option>
+                            <option value="Credit proposal">Credit proposal</option>
+                            <option value="Debit proposal">Debit proposal</option>
+                        </select>
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label for="adjustment-currency">Currency</label>
+                        <select id="adjustment-currency" required>
+                            <option value="">Select currency</option>
+                            <option value="USD">USD</option>
+                            <option value="EUR">EUR</option>
+                            <option value="GBP">GBP</option>
+                            <option value="NGN">NGN</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="admin-form-group">
+                    <label for="adjustment-amount">Proposed amount</label>
+                    <input
+                        type="number"
+                        id="adjustment-amount"
+                        min="0.01"
+                        step="0.01"
+                        placeholder="Enter amount"
+                        required
+                    >
+                </div>
+
+                <div class="admin-form-group">
+                    <label for="adjustment-reason">Reason for request</label>
+                    <textarea
+                        id="adjustment-reason"
+                        rows="4"
+                        minlength="5"
+                        placeholder="Explain why this adjustment is being proposed..."
+                        required
+                    ></textarea>
+                </div>
+
+                <button type="submit" class="admin-primary-btn">
+                    Generate Review Preview
+                </button>
+            </form>
+
+            <div class="admin-adjustment-result" id="admin-adjustment-result" hidden>
+                <h3>Adjustment Review Preview</h3>
+                <p id="admin-adjustment-result-text"></p>
+                <span class="admin-status pending">
+                    Awaiting authorized review
+                </span>
+                <p class="admin-result-warning">
+                    No customer balance was changed. No ledger entry was created.
+                </p>
+            </div>
+        </section>
+
+        <footer class="admin-footer">
+            <p>© <span id="admin-current-year"></span> Global Fintech. Administrative demo interface.</p>
+        </footer>
+
+    </main>
+</div>
+
+<script src="../js/dashboard.js"></script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Global Fintech</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+<div class="admin-shell" id="admin-dashboard">
+
+    <aside class="admin-sidebar">
+        <a href="../index.html" class="admin-brand">
+            <span class="admin-brand-icon">G</span>
+            <span>GLOBAL <strong>FINTECH</strong></span>
+        </a>
+
+        <div class="admin-profile">
+            <div class="admin-avatar">AD</div>
+            <div>
+                <strong>Administrator</strong>
+                <small>Demo Admin Account</small>
+            </div>
+        </div>
+
+        <p class="admin-nav-label">ADMINISTRATION</p>
+
+        <nav class="admin-nav">
+            <a href="admin.html" class="active">Overview</a>
+            <a href="dashboard.html">Customer Dashboard</a>
+            <a href="wallets.html">Wallets</a>
+            <a href="transfers.html">Transfers</a>
+            <a href="withdrawals.html">Withdrawals</a>
+            <a href="transactions.html">Transactions</a>
+            <a href="support.html">Customer Support</a>
+        </nav>
+
+        <div class="admin-sidebar-footer">
+            <span class="admin-demo-dot"></span>
+            Demonstration environment
+            <a href="../index.html">Back to homepage</a>
+        </div>
+    </aside>
+
+    <main class="admin-main">
+
+        <header class="admin-topbar">
+            <div>
+                <p class="admin-eyebrow">GLOBAL FINTECH / ADMIN</p>
+                <h1>Admin Overview</h1>
+                <p>Monitor the platform and review administrative requests.</p>
+            </div>
+
+            <div class="admin-topbar-right">
+                <span class="admin-demo-badge">DEMO MODE</span>
+                <div class="admin-top-avatar">AD</div>
+            </div>
+        </header>
+
+        <section class="admin-notice">
+            <strong>Demonstration dashboard</strong>
+            <p>
+                All customers, transactions, statistics and requests on this page
+                are sample data. No real customer accounts or funds are connected.
+            </p>
+        </section>
+
+        <!-- OVERVIEW STATISTICS -->
+        <section class="admin-stats">
+            <article class="admin-stat-card">
+                <span class="admin-stat-label">Demo Customers</span>
+                <strong>2,480</strong>
+                <small>Sample platform figure</small>
+            </article>
+
+            <article class="admin-stat-card">
+                <span class="admin-stat-label">Sample Transactions</span>
+                <strong>8,642</strong>
+                <small>Illustrative record count</small>
+            </article>
+
+            <article class="admin-stat-card">
+                <span class="admin-stat-label">Requests to Review</span>
+                <strong>18</strong>
+                <small>Sample review queue</small>
+            </article>
+
+            <article class="admin-stat-card">
+                <span class="admin-stat-label">Support Tickets</span>
+                <strong>12</strong>
+                <small>Sample support queue</small>
+            </article>
+        </section>
+
+        <!-- CUSTOMER MANAGEMENT -->
+        <section class="admin-section">
+            <div class="admin-section-heading">
+                <div>
+                    <p class="admin-eyebrow">CUSTOMER MANAGEMENT</p>
+                    <h2>Customer Accounts</h2>
+                    <p>Search and review sample customer records.</p>
+                </div>
+            </div>
+
+            <div class="admin-toolbar">
+                <input
+                    type="search"
+                    id="admin-customer-search"
+                    placeholder="Search customer name or email..."
+                >
+
+                <select id="admin-customer-status">
+                    <option value="all">All statuses</option>
+                    <option value="Active">Active</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Under review">Under review</option>
+                </select>
+            </div>
+
+            <div class="admin-table-wrap">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Country</th>
+                            <th>Joined</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-customer-list">
+                        <tr data-status="Active">
+                            <td>
+                                <strong>Alex Morgan</strong>
+                                <small>alex@example.test</small>
+                            </td>
+                            <td>United Kingdom</td>
+                            <td>12 Nov 2026</td>
+                            <td><span class="admin-status active">Active</span></td>
+                            <td><button class="admin-table-btn" data-customer="Alex Morgan" data-email="alex@example.test" data-country="United Kingdom" data-status="Active">Review</button></td>
+                        </tr>
+
+                        <tr data-status="Pending">
+                            <td>
+                                <strong>Taylor Reed</strong>
+                                <small>taylor@example.test</small>
+                            </td>
+                            <td>Canada</td>
+                            <td>18 Nov 2026</td>
+                            <td><span class="admin-status pending">Pending</span></td>
+                            <td><button class="admin-table-btn" data-customer="Taylor Reed" data-email="taylor@example.test" data-country="Canada" data-status="Pending">Review</button></td>
+                        </tr>
+
+                        <tr data-status="Under review">
+                            <td>
+                                <strong>Jordan Blake</strong>
+                                <small>jordan@example.test</small>
+                            </td>
+                            <td>Nigeria</td>
+                            <td>25 Nov 2026</td>
+                            <td><span class="admin-status review">Under review</span></td>
+                            <td><button class="admin-table-btn" data-customer="Jordan Blake" data-email="jordan@example.test" data-country="Nigeria" data-status="Under review">Review</button></td>
+                        </tr>
+
+                        <tr data-status="Active">
+                            <td>
+                                <strong>Casey Parker</strong>
+                                <small>casey@example.test</small>
+                            </td>
+                            <td>Australia</td>
+                            <td>02 Dec 2026</td>
+                            <td><span class="admin-status active">Active</span></td>
+                            <td><button class="admin-table-btn" data-customer="Casey Parker" data-email="casey@example.test" data-country="Australia" data-status="Active">Review</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="admin-empty" id="admin-customer-empty" hidden>
+                No matching customer records.
+            </p>
+
+            <div class="admin-detail-panel" id="admin-customer-detail" hidden>
+                <div>
+                    <h3>Customer Record</h3>
+                    <p id="admin-customer-detail-text"></p>
+                </div>
+                <button type="button" class="admin-close-btn" id="admin-close-customer">Close</button>
+            </div>
+        </section>
+
+        <!-- TRANSACTION MONITORING -->
+        <section class="admin-section">
+            <div class="admin-section-heading">
+                <div>
+                    <p class="admin-eyebrow">FINANCIAL MONITORING</p>
+                    <h2>Recent Transactions</h2>
+                    <p>Review illustrative transaction records.</p>
+                </div>
+                <a href="transactions.html" class="admin-text-link">View transactions</a>
+            </div>
+
+            <div class="admin-table-wrap">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Reference</th>
+                            <th>Customer</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>GF-DEMO-1001</td>
+                            <td>Alex Morgan</td>
+                            <td>Deposit</td>
+                            <td>USD 450.00</td>
+                            <td><span class="admin-status active">Completed</span></td>
+                        </tr>
+                        <tr>
+                            <td>GF-DEMO-1002</td>
+                            <td>Taylor Reed</td>
+                            <td>Transfer</td>
+                            <td>EUR 220.00</td>
+                            <td><span class="admin-status pending">Pending</span></td>
+                        </tr>
+                        <tr>
+                            <td>GF-DEMO-1003</td>
+                            <td>Jordan Blake</td>
+                            <td>Withdrawal</td>
+                            <td>NGN 85,000.00</td>
+                            <td><span class="admin-status active">Completed</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SUPPORT QUEUE -->
+        <section class="admin-section">
+            <div class="admin-section-heading">
+                <div>
+                    <p class="admin-eyebrow">CUSTOMER CARE</p>
+                    <h2>Support Requests</h2>
+                    <p>Review sample customer support requests.</p>
+                </div>
+                <a href="support.html" class="admin-text-link">Open support page</a>
+            </div>
+
+            <div class="admin-ticket-list">
+                <article class="admin-ticket">
+                    <div>
+                        <strong>Unable to access my wallet</strong>
+                        <p>Alex Morgan · Account access · DEMO-TK-001</p>
+                    </div>
+                    <span class="admin-status pending">Open</span>
+                    <button class="admin-table-btn" data-ticket="DEMO-TK-001" data-subject="Unable to access my wallet" data-customer="Alex Morgan">Review</button>
+                </article>
+
+                <article class="admin-ticket">
+                    <div>
+                        <strong>Question about an international transfer</strong>
+                        <p>Taylor Reed · Transfers · DEMO-TK-002</p>
+                    </div>
+                    <span class="admin-status review">In review</span>
+                    <button class="admin-table-btn" data-ticket="DEMO-TK-002" data-subject="Question about an international transfer" data-customer="Taylor Reed">Review</button>
+                </article>
+            </div>
+
+            <div class="admin-detail-panel" id="admin-ticket-detail" hidden>
+                <div>
+                    <h3>Support Request</h3>
+                    <p id="admin-ticket-detail-text"></p>
+                </div>
+                <button type="button" class="admin-close-btn" id="admin-close-ticket">Close</button>
+            </div>
+        </section>
+
+        <!-- BALANCE ADJUSTMENT REVIEW -->
+        <section class="admin-section admin-adjustment-section">
+            <div class="admin-section-heading">
+                <div>
+                    <p class="admin-eyebrow">ADMINISTRATIVE CONTROLS</p>
+                    <h2>Proposed Balance Adjustment</h2>
+                    <p>Create a review request for an authorized finance team.</p>
+                </div>
+            </div>
+
+            <div class="admin-safety-note">
+                <strong>Review required — no funds will be moved.</strong>
+                <p>
+                    This form creates a local preview only. A real adjustment must
+                    be authorized, independently reviewed, recorded in an audit
+                    trail and reconciled against verified financial records.
+                </p>
+            </div>
+
+            <form id="admin-adjustment-form" class="admin-adjustment-form">
+
+                <div class="admin-form-group">
+                    <label for="adjustment-customer">Customer reference</label>
+                    <select id="adjustment-customer" required>
+                        <option value="">Select sample customer</option>
+                        <option value="Alex Morgan">Alex Morgan</option>
+                        <option value="Taylor Reed">Taylor Reed</option>
+                        <option value="Jordan Blake">Jordan Blake</option>
+                        <option value="Casey Parker">Casey Parker</option>
+                    </select>
+                </div>
+
+                <div class="admin-form-row">
+                    <div class="admin-form-group">
+                        <label for="adjustment-type">Adjustment type</label>
+                        <select id="adjustment-type" required>
+                            <option value="">Select type</option>
+                            <option value="Credit proposal">Credit proposal</option>
+                            <option value="Debit proposal">Debit proposal</option>
+                        </select>
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label for="adjustment-currency">Currency</label>
+                        <select id="adjustment-currency" required>
+                            <option value="">Select currency</option>
+                            <option value="USD">USD</option>
+                            <option value="EUR">EUR</option>
+                            <option value="GBP">GBP</option>
+                            <option value="NGN">NGN</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="admin-form-group">
+                    <label for="adjustment-amount">Proposed amount</label>
+                    <input
+                        type="number"
+                        id="adjustment-amount"
+                        min="0.01"
+                        step="0.01"
+                        placeholder="Enter amount"
+                        required
+                    >
+                </div>
+
+                <div class="admin-form-group">
+                    <label for="adjustment-reason">Reason for request</label>
+                    <textarea
+                        id="adjustment-reason"
+                        rows="4"
+                        minlength="5"
+                        placeholder="Explain why this adjustment is being proposed..."
+                        required
+                    ></textarea>
+                </div>
+
+                <button type="submit" class="admin-primary-btn">
+                    Generate Review Preview
+                </button>
+            </form>
+
+            <div class="admin-adjustment-result" id="admin-adjustment-result" hidden>
+                <h3>Adjustment Review Preview</h3>
+                <p id="admin-adjustment-result-text"></p>
+                <span class="admin-status pending">
+                    Awaiting authorized review
+                </span>
+                <p class="admin-result-warning">
+                    No customer balance was changed. No ledger entry was created.
+                </p>
+            </div>
+        </section>
+
+        <footer class="admin-footer">
+            <p>© <span id="admin-current-year"></span> Global Fintech. Administrative demo interface.</p>
+        </footer>
+
+    </main>
+</div>
+
+<script src="../js/dashboard.js"></script>
+</body>
+</html>

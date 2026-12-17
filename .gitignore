@@ -1,0 +1,7 @@
+# Internal development files
+backend/.agents/
+backend/.claude/
+# Internal AI development folders
+backend/.[!.]*/
+# Internal AI development tools
+backend/.[!.]*/
