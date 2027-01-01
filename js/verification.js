@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:5000/api";
+const API_URL = "https://global-fintech-qfk6.onrender.com/api";
 
 const verificationForm = document.getElementById("verification-form");
 const verificationStatus = document.getElementById("verification-status");

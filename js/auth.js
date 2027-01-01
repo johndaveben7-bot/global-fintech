@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
 
-    const API_URL = "http://localhost:5000/api/users";
+    const API_URL = "https://global-fintech-qfk6.onrender.com/api/users";
 
     // Update copyright year
     document.querySelectorAll(".current-year").forEach(element => {

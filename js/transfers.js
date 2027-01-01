@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", async () => {
-    const API_URL = "http://localhost:5000/api";
+    const API_URL = "https://global-fintech-qfk6.onrender.com/api";
     const token = sessionStorage.getItem("authToken");
 
     const form = document.getElementById("internal-transfer-form");

@@ -1,6 +1,6 @@
 "use strict";
 document.addEventListener("DOMContentLoaded", () => {
-    const API = "http://localhost:5000/api/users";
+    const API = "https://global-fintech-qfk6.onrender.com/api/users";
     const token = sessionStorage.getItem("authToken");
     const messageBox = document.getElementById("settings-message");
     const profileForm = document.getElementById("profile-form");

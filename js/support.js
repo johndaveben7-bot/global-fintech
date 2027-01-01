@@ -4,7 +4,7 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    const API_URL = "http://localhost:5000/api";
+    const API_URL = "https://global-fintech-qfk6.onrender.com/api";
 
     const form = document.getElementById("support-form");
     const categoryInput = document.getElementById("support-category");
