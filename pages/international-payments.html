@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Manage international payment requests.">
+    <title>International Payments | Global Fintech</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body class="dashboard-body">
+
+<div class="dashboard-layout">
+
+    <aside class="dashboard-sidebar">
+        <div class="sidebar-brand">
+            <span class="brand-mark">G</span>
+            <span>GLOBAL <strong>FINTECH</strong></span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="wallets.html">My Wallets</a>
+            <a href="transfers.html">Transfers</a>
+            <a href="international-payments.html" class="active">International Payments</a>
+            <a href="withdrawals.html">Withdrawals</a>
+            <a href="transactions.html">Transactions</a>
+            <a href="support.html">Customer Support</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="../index.html">Back to Home</a>
+            <a href="login.html" id="sign-out">Sign Out</a>
+        </div>
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-topbar">
+            <div>
+                <p class="topbar-eyebrow">GLOBAL PAYMENTS</p>
+                <h1>International Payments</h1>
+                <p class="topbar-subtitle">
+                    Create and track international payment requests.
+                </p>
+            </div>
+
+            <a href="transactions.html" class="topbar-action">
+                View Transactions
+            </a>
+        </header>
+
+    
+
+        <section class="transfer-workspace">
+
+            <div class="transfer-form-card">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="section-eyebrow">NEW PAYMENT</p>
+                        <h2>Create international payment request</h2>
+                    </div>
+                    <span class="transfer-step">STEP 01</span>
+                </div>
+
+                <form id="international-payment-form">
+
+                    <div class="transfer-form-section">
+
+                        <h3>01. Payment details</h3>
+
+                        <div class="transfer-field">
+                            <label for="payment-account">Select account</label>
+                            <select id="payment-account" required>
+                                <option value="">Loading accounts...</option>
+                            </select>
+                        </div>
+
+                        <div class="transfer-field">
+                            <label for="payment-balance">Available balance</label>
+                            <input
+                                type="text"
+                                id="payment-balance"
+                                value="—"
+                                readonly
+                            >
+                        </div>
+
+                        <div class="transfer-field">
+                            <label for="payment-amount">Payment amount</label>
+                            <input
+                                type="number"
+                                id="payment-amount"
+                                min="0.01"
+                                step="0.01"
+                                placeholder="Enter amount"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                    <div class="transfer-form-section">
+
+                        <h3>02. Recipient details</h3>
+
+                        <div class="transfer-field">
+                            <label for="payment-recipient">Recipient name</label>
+                            <input
+                                type="text"
+                                id="payment-recipient"
+                                maxlength="100"
+                                placeholder="Enter recipient's name"
+                                required
+                            >
+                        </div>
+
+                        <div class="transfer-field">
+                            <label for="payment-country">Destination country</label>
+                            <select id="payment-country" required>
+                                <option value="">Select country</option>
+                                <option value="Nigeria">Nigeria</option>
+                                <option value="United States">United States</option>
+                                <option value="United Kingdom">United Kingdom</option>
+                                <option value="Canada">Canada</option>
+                                <option value="Australia">Australia</option>
+                                <option value="Germany">Germany</option>
+                                <option value="South Africa">South Africa</option>
+                                <option value="France">France</option>
+                                <option value="Ghana">Ghana</option>
+                                <option value="Kenya">Kenya</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="transfer-form-footer">
+                        <p>Check the details before reviewing your request.</p>
+
+                        <button
+                            type="submit"
+                            class="transfer-submit-btn"
+                        >
+                            Review Payment
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+
+            <aside class="transfer-side-panel">
+
+                <div class="transfer-info-card">
+                    <span class="info-icon">🌍</span>
+                    <h3>International reach</h3>
+                    <p>Prepare payment requests for different destination countries.</p>
+                </div>
+
+                <div class="transfer-info-card">
+                    <span class="info-icon">◎</span>
+                    <h3>Account selection</h3>
+                    <p>Select the currency account associated with your request.</p>
+                </div>
+
+                <div class="transfer-info-card">
+                    <span class="info-icon">✓</span>
+                    <h3>Payment tracking</h3>
+                    <p>Submitted requests are recorded with a pending status.</p>
+                </div>
+
+            </aside>
+
+        </section>
+
+        <section class="transfer-preview-card" id="payment-review" hidden>
+
+            <div class="section-heading">
+                <div>
+                    <p class="section-eyebrow">PAYMENT REVIEW</p>
+                    <h2>Confirm payment request</h2>
+                </div>
+                <span class="transfer-step">STEP 02</span>
+            </div>
+
+            <div
+                id="payment-review-details"
+                class="transfer-preview-details"
+            ></div>
+
+            <div class="transfer-preview-actions">
+
+                <button
+                    type="button"
+                    id="payment-edit"
+                    class="transfer-secondary-btn"
+                >
+                    Edit Details
+                </button>
+
+                <button
+                    type="button"
+                    id="payment-confirm"
+                    class="transfer-submit-btn"
+                >
+                    Submit Payment Request
+                </button>
+
+            </div>
+
+        </section>
+
+        <div
+            id="payment-toast"
+            class="transfer-toast"
+            role="status"
+            aria-live="polite"
+        ></div>
+
+        <footer class="dashboard-footer">
+            <p>
+                ©️ <span id="payment-year"></span> Global Fintech.
+                Sandbox environment.
+            </p>
+        </footer>
+
+    </main>
+</div>
+
+<script src="../js/international-payments.js" defer></script>
+
+</body>
+</html>

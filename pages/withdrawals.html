@@ -1,202 +1,181 @@
 <!DOCTYPE html>
+
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Withdrawals | Global Fintech</title>
+
     <link rel="stylesheet" href="../css/style.css">
+
     <link rel="stylesheet" href="../css/dashboard.css">
+
     <link rel="stylesheet" href="../css/responsive.css">
+
 </head>
-<body class="dashboard-body">
 
-<div class="dashboard-layout">
+<body>
 
-    <aside class="dashboard-sidebar">
-        <div class="sidebar-brand">
-            <span class="brand-mark">G</span>
-            <span>GLOBAL <strong>FINTECH</strong></span>
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-header">
+
+            <h2>GLOBAL FINTECH</h2>
+
         </div>
 
         <nav class="sidebar-nav">
+
             <a href="dashboard.html">Dashboard</a>
+
             <a href="wallets.html">My Wallets</a>
+
             <a href="transfers.html">Transfers</a>
+
             <a href="withdrawals.html" class="active">Withdrawals</a>
+
             <a href="transactions.html">Transactions</a>
-            <a href="support.html">Customer Support</a>
+
+            <a href="support.html">Support</a>
+
         </nav>
 
-        <div class="sidebar-bottom">
-            <a href="../index.html">Back to Home</a>
-            <a href="login.html">Sign In</a>
+        <div class="sidebar-footer">
+
+            <a href="../login.html" id="sign-out">Sign Out</a>
+
         </div>
+
     </aside>
 
-    <main class="dashboard-main">
+    <main class="main-content">
 
-        <header class="dashboard-topbar">
+        <header class="topbar">
+
             <div>
-                <p class="topbar-eyebrow">PAYMENTS</p>
+
                 <h1>Withdrawals</h1>
-                <p class="topbar-subtitle">Prepare a withdrawal request.</p>
+
+                <p>Manage withdrawals from your accounts.</p>
+
             </div>
-            <a href="wallets.html" class="topbar-action">View Wallets</a>
+
+            <a href="wallets.html" class="btn btn-secondary">
+
+                View Wallets
+
+            </a>
+
         </header>
 
-        <section class="withdrawal-notice">
-            <strong>Demo environment</strong>
-            <p>This interface does not connect to banks or move real money.</p>
-        </section>
+        <section class="dashboard-section">
 
-        <section class="withdrawal-layout">
+            <div class="section-header">
 
-            <div class="withdrawal-card">
-                <div class="withdrawal-heading">
-                    <div>
-                        <p class="section-eyebrow">NEW REQUEST</p>
-                        <h2>Withdraw funds</h2>
-                    </div>
-                    <span class="withdrawal-icon">↗</span>
+                <h2>Make a Withdrawal</h2>
+
+                <p>Select an account and enter the amount.</p>
+
+            </div>
+
+            <form id="withdrawal-form" class="form-container">
+
+                <div class="form-group">
+
+                    <label for="withdraw-wallet">Select Account</label>
+
+                    <select id="withdraw-wallet" required>
+
+                        <option value="">Loading accounts...</option>
+
+                    </select>
+
                 </div>
 
-                <form id="withdrawal-form">
+                <div class="form-group">
 
-                    <div class="withdrawal-field">
-                        <label for="withdraw-wallet">Select wallet</label>
-                        <select id="withdraw-wallet" required>
-                            <option value="">Choose wallet</option>
-                            <option value="USD">USD Wallet</option>
-                            <option value="EUR">EUR Wallet</option>
-                            <option value="GBP">GBP Wallet</option>
-                            <option value="NGN">NGN Wallet</option>
-                        </select>
-                    </div>
+                    <label for="withdraw-amount">Withdrawal Amount</label>
 
-                    <div class="withdrawal-field">
-                        <label for="withdraw-amount">Withdrawal amount</label>
-                        <input
-                            type="number"
-                            id="withdraw-amount"
-                            min="0.01"
-                            step="0.01"
-                            placeholder="Enter amount"
-                            required
-                        >
-                    </div>
+                    <input
 
-                    <div class="withdrawal-field">
-                        <label for="withdraw-method">Withdrawal method</label>
-                        <select id="withdraw-method" required>
-                            <option value="">Choose method</option>
-                            <option value="Bank transfer">Bank transfer</option>
-                            <option value="Mobile money">Mobile money</option>
-                        </select>
-                    </div>
+                        type="number"
 
-                    <div class="withdrawal-field">
-                        <label for="withdraw-country">Destination country</label>
-                        <select id="withdraw-country" required>
-                            <option value="">Select country</option>
-                            <option value="Nigeria">Nigeria</option>
-                            <option value="United States">United States</option>
-                            <option value="United Kingdom">United Kingdom</option>
-                            <option value="Canada">Canada</option>
-                            <option value="Australia">Australia</option>
-                            <option value="Germany">Germany</option>
-                            <option value="South Africa">South Africa</option>
-                        </select>
-                    </div>
+                        id="withdraw-amount"
 
-                    <div class="withdrawal-field">
-                        <label for="withdraw-account-name">Account holder name</label>
-                        <input
-                            type="text"
-                            id="withdraw-account-name"
-                            placeholder="Enter account holder name"
-                            required
-                        >
-                    </div>
+                        min="0.01"
 
-                    <div class="withdrawal-field">
-                        <label for="withdraw-bank">Bank / Provider name</label>
-                        <input
-                            type="text"
-                            id="withdraw-bank"
-                            placeholder="Enter bank or provider"
-                            required
-                        >
-                    </div>
+                        step="0.01"
 
-                    <div class="withdrawal-field">
-                        <label for="withdraw-account">Account number / Wallet ID</label>
-                        <input
-                            type="text"
-                            id="withdraw-account"
-                            placeholder="Enter account number or wallet ID"
-                            required
-                        >
-                    </div>
+                        placeholder="Enter amount"
 
-                    <button type="submit" class="withdrawal-submit">
-                        Review withdrawal
+                        required
+
+                    >
+
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+
+                    Review Withdrawal
+
+                </button>
+
+            </form>
+
+            <div id="withdrawal-review" class="review-card" hidden>
+
+                <h3>Review Withdrawal</h3>
+
+                <div id="withdrawal-review-details"></div>
+
+                <p class="notice">
+
+                    This is a simulated withdrawal within the Global Fintech
+
+                    project. Confirming it will update the selected account
+
+                    balance in the project.
+
+                </p>
+
+                <div class="form-actions">
+
+                    <button type="button" id="withdrawal-edit"
+
+                        class="btn btn-secondary">
+
+                        Edit
+
                     </button>
 
-                </form>
+                    <button type="button" id="withdrawal-confirm"
+
+                        class="btn btn-primary">
+
+                        Confirm Withdrawal
+
+                    </button>
+
+                </div>
+
             </div>
 
-            <aside class="withdrawal-information">
-                <div class="withdrawal-info-card">
-                    <span>01</span>
-                    <h3>Select your wallet</h3>
-                    <p>Choose the demo wallet you want to withdraw from.</p>
-                </div>
-
-                <div class="withdrawal-info-card">
-                    <span>02</span>
-                    <h3>Enter destination</h3>
-                    <p>Provide the destination details for your request.</p>
-                </div>
-
-                <div class="withdrawal-info-card">
-                    <span>03</span>
-                    <h3>Review request</h3>
-                    <p>Check your details before creating the demo preview.</p>
-                </div>
-            </aside>
+            <div id="withdrawal-toast" role="status" aria-live="polite"></div>
 
         </section>
-
-        <section class="withdrawal-review" id="withdrawal-review" hidden>
-            <p class="section-eyebrow">REQUEST REVIEW</p>
-            <h2>Review withdrawal details</h2>
-
-            <div id="withdrawal-review-details" class="withdrawal-review-grid"></div>
-
-            <p class="withdrawal-warning">
-                Demo only: no money will be deducted and no withdrawal will be processed.
-            </p>
-
-            <div class="withdrawal-actions">
-                <button type="button" id="withdrawal-edit" class="withdrawal-edit">
-                    Edit details
-                </button>
-                <button type="button" id="withdrawal-confirm" class="withdrawal-submit">
-                    Create demo preview
-                </button>
-            </div>
-        </section>
-
-        <div id="withdrawal-toast" class="withdrawal-toast"
-             role="status" aria-live="polite"></div>
-
-        <footer class="dashboard-footer">
-            <p>© <span id="withdrawal-year"></span> Global Fintech. Demo interface.</p>
-        </footer>
 
     </main>
+
 </div>
 
-<script src="../js/dashboard.js"></script>
+<script src="../js/withdrawals.js" defer></script>
+
 </body>
+
 </html>

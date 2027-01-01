@@ -1,100 +1,183 @@
 /* =========================================
-   DESTINATION 8: CUSTOMER SUPPORT
+   GLOBAL FINTECH - CUSTOMER SUPPORT
 ========================================= */
 
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", () => {
+
+    const API_URL = "http://localhost:5000/api";
 
     const form = document.getElementById("support-form");
+    const categoryInput = document.getElementById("support-category");
+    const subjectInput = document.getElementById("support-subject");
+    const messageInput = document.getElementById("support-message");
+    const submitButton = document.getElementById("support-submit-btn");
+    const ticketList = document.getElementById("support-ticket-list");
+    const toast = document.getElementById("support-toast");
+    const year = document.getElementById("support-year");
 
     if (!form) return;
 
-    const result = document.getElementById("support-ticket-result");
-    const ticketDetails = document.getElementById("support-ticket-details");
-    const newRequestButton = document.getElementById("support-new-request");
-    const toast = document.getElementById("support-toast");
-
-    document.getElementById("support-year").textContent =
-        new Date().getFullYear();
-
-    function escapeHTML(value) {
-        return String(value).replace(/[&<>"']/g, function (character) {
-            return {
-                "&": "&amp;",
-                "<": "&lt;",
-                ">": "&gt;",
-                '"': "&quot;",
-                "'": "&#039;"
-            }[character];
-        });
+    if (year) {
+        year.textContent = new Date().getFullYear();
     }
+
+    const token = sessionStorage.getItem("authToken");
 
     function showToast(message) {
         toast.textContent = message;
         toast.classList.add("show");
 
-        setTimeout(function () {
+        setTimeout(() => {
             toast.classList.remove("show");
-        }, 3000);
+        }, 3500);
     }
 
-    form.addEventListener("submit", function (event) {
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, character => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[character]);
+    }
+
+    function formatDate(date) {
+        return new Date(date).toLocaleString();
+    }
+
+    function statusLabel(status) {
+        return String(status || "OPEN").replaceAll("_", " ");
+    }
+
+    async function apiRequest(endpoint, options = {}) {
+
+        if (!token) {
+            throw new Error("Your session has expired. Please sign in again.");
+        }
+
+        const response = await fetch(`${API_URL}${endpoint}`, {
+            ...options,
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`,
+                ...options.headers
+            }
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Something went wrong.");
+        }
+
+        return data;
+    }
+
+    // Load customer support requests
+    async function loadSupportTickets() {
+
+        ticketList.innerHTML = "<p>Loading your support requests...</p>";
+
+        try {
+            const data = await apiRequest("/support");
+
+            const tickets = data.tickets || [];
+
+            if (tickets.length === 0) {
+                ticketList.innerHTML = `
+                    <p>You have not submitted any support requests yet.</p>
+                `;
+                return;
+            }
+
+            ticketList.innerHTML = tickets.map(ticket => `
+                <article class="support-contact-card">
+                    <h3>${escapeHTML(ticket.subject)}</h3>
+
+                    <p>
+                        ${escapeHTML(ticket.message)}
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong>
+                        ${escapeHTML(statusLabel(ticket.status))}
+                    </p>
+
+                    <p>
+                        <strong>Submitted:</strong>
+                        ${escapeHTML(formatDate(ticket.createdAt))}
+                    </p>
+
+                    ${ticket.response ? `
+                        <p>
+                            <strong>Support response:</strong>
+                            ${escapeHTML(ticket.response)}
+                        </p>
+                    ` : ""}
+                </article>
+            `).join("");
+
+        } catch (error) {
+            ticketList.innerHTML = `
+                <p>${escapeHTML(error.message)}</p>
+            `;
+        }
+    }
+
+    // Submit a new support request
+    form.addEventListener("submit", async event => {
+
         event.preventDefault();
 
         if (!form.reportValidity()) return;
 
-        const name = document.getElementById("support-name").value.trim();
-        const email = document.getElementById("support-email").value.trim();
-        const category = document.getElementById("support-category").value;
-        const subject = document.getElementById("support-subject").value.trim();
-        const message = document.getElementById("support-message").value.trim();
+        const category = categoryInput.value;
+        const subject = subjectInput.value.trim();
+        const message = messageInput.value.trim();
 
-        if (!name || !email || !category || !subject || !message) {
-            showToast("Please complete all required fields.");
+        if (!category || subject.length < 3 || message.length < 10) {
+            showToast("Please complete the form with valid details.");
             return;
         }
 
-        const reference = "GF-SUPPORT-DEMO-" +
-            Date.now().toString().slice(-8);
+        submitButton.disabled = true;
+        submitButton.textContent = "Submitting...";
 
-        const details = [
-            ["Ticket reference", reference],
-            ["Name", name],
-            ["Email", email],
-            ["Category", category],
-            ["Subject", subject],
-            ["Message", message],
-            ["Status", "Local preview — not submitted"]
-        ];
+        try {
 
-        ticketDetails.innerHTML = details.map(function (item) {
-            return `
-                <div class="support-ticket-detail">
-                    <span>${escapeHTML(item[0])}</span>
-                    <strong>${escapeHTML(item[1])}</strong>
-                </div>
-            `;
-        }).join("");
+            const data = await apiRequest("/support", {
+                method: "POST",
+                body: JSON.stringify({
+                    subject: `[${category}] ${subject}`,
+                    message
+                })
+            });
 
-        result.hidden = false;
+            showToast(data.message || "Support request submitted successfully.");
 
-        showToast("Support request preview created.");
+            form.reset();
 
-        result.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
+            await loadSupportTickets();
+
+            ticketList.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+        } catch (error) {
+
+            showToast(error.message);
+
+        } finally {
+
+            submitButton.disabled = false;
+            submitButton.textContent = "Submit request";
+
+        }
     });
 
-    newRequestButton.addEventListener("click", function () {
-        form.reset();
-        result.hidden = true;
-
-        form.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
-
-        showToast("You can prepare another request.");
-    });
+    // Initial setup
+    loadSupportTickets();
 
 });

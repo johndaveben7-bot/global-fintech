@@ -5,6 +5,11 @@ const cors = require("cors");
 const helmet = require("helmet");
 
 const userRoutes = require("./routes/userRoutes");
+const transactionRoutes = require("./routes/transactionRoutes");
+const supportRoutes = require("./routes/supportRoutes");
+const verificationRoutes = require("./routes/verificationRoutes");
+const notificationRoutes = require("./routes/notificationRoutes");
+const adminRoutes = require("./routes/adminRoutes");
 
 const authenticateUser = require("./middleware/authMiddleware");
 
@@ -55,6 +60,20 @@ app.get("/api/protected", authenticateUser, (req, res) => {
 // User routes
 app.use("/api/users", userRoutes);
 
+// Transaction routes
+app.use("/api/transactions", transactionRoutes);
+
+// Customer support routes
+app.use("/api/support", supportRoutes);
+
+// Verification routes
+app.use("/api/verification", verificationRoutes);
+
+// Notification routes
+app.use("/api/notifications", notificationRoutes);
+
+app.use("/api/admin", adminRoutes);
+
 // Handle unknown routes
 app.use((req, res) => {
     res.status(404).json({
@@ -85,5 +104,8 @@ app.listen(PORT, () => {
     console.log(`Server running at http://localhost:${PORT}`);
     console.log(`Health check: http://localhost:${PORT}/api/health`);
     console.log(`User registration: http://localhost:${PORT}/api/users/register`);
+    console.log(`Customer support: http://localhost:${PORT}/api/support`);
+    console.log(`Verification: http://localhost:${PORT}/api/verification`);
+    console.log(`Notifications: http://localhost:${PORT}/api/notifications`);
     console.log("--------------------------------");
 });

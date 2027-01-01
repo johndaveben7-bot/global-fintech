@@ -1,65 +1,90 @@
 const jwt = require("jsonwebtoken");
+const prisma = require("../config/prisma");
 
-const authenticateUser = (req, res, next) => {
+const authenticateUser = async (req, res, next) => {
     try {
         const authHeader = req.headers.authorization;
 
-        if (
-            typeof authHeader !== "string" ||
-            !authHeader.startsWith("Bearer ")
-        ) {
+        if (!authHeader || !authHeader.startsWith("Bearer ")) {
             return res.status(401).json({
                 success: false,
-                message: "Authentication required. Please log in."
+                message: "Authentication required."
             });
         }
 
         const token = authHeader.slice(7).trim();
 
-        if (!token) {
+        if (!token || !process.env.JWT_SECRET) {
             return res.status(401).json({
                 success: false,
-                message: "Authentication token is missing."
+                message: "Invalid authentication credentials."
             });
         }
 
-        if (!process.env.JWT_SECRET) {
-            console.error("JWT_SECRET is missing.");
+        const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-            return res.status(500).json({
-                success: false,
-                message: "Authentication service is not configured."
-            });
-        }
-
-        const decoded = jwt.verify(
-            token,
-            process.env.JWT_SECRET
-        );
-
-        if (
-            typeof decoded !== "object" ||
-            typeof decoded.userId !== "string" ||
-            !decoded.userId.trim()
-        ) {
+        if (!decoded || typeof decoded.userId !== "string") {
             return res.status(401).json({
                 success: false,
                 message: "Invalid authentication token."
             });
         }
 
+        const user = await prisma.user.findUnique({
+            where: { id: decoded.userId },
+            select: {
+                id: true,
+                role: true,
+                isActive: true
+            }
+        });
+
+        if (!user || !user.isActive) {
+            return res.status(403).json({
+                success: false,
+                message: "Your account is unavailable."
+            });
+        }
+
         req.user = {
-            userId: decoded.userId
+            userId: user.id,
+            role: user.role
         };
 
         next();
 
     } catch (error) {
-        return res.status(401).json({
+        if (
+            error.name === "JsonWebTokenError" ||
+            error.name === "TokenExpiredError"
+        ) {
+            return res.status(401).json({
+                success: false,
+                message: "Invalid or expired authentication token."
+            });
+        }
+
+        console.error("Authentication error:", error);
+
+        return res.status(500).json({
             success: false,
-            message: "Invalid or expired authentication token."
+            message: "Authentication service error."
         });
     }
 };
 
+const authorizeRoles = (...allowedRoles) => {
+    return (req, res, next) => {
+        if (!req.user || !allowedRoles.includes(req.user.role)) {
+            return res.status(403).json({
+                success: false,
+                message: "You do not have permission to access this resource."
+            });
+        }
+
+        next();
+    };
+};
+
 module.exports = authenticateUser;
+module.exports.authorizeRoles = authorizeRoles;

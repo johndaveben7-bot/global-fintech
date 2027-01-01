@@ -8,6 +8,8 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <meta name="description" content="View and manage your Global Fintech account transactions.">
+
     <title>Transactions | Global Fintech</title>
 
     <link rel="stylesheet" href="../css/style.css">
@@ -21,6 +23,8 @@
 <body class="dashboard-body">
 
 <div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
 
     <aside class="dashboard-sidebar">
 
@@ -58,7 +62,11 @@
 
     </aside>
 
+    <!-- MAIN CONTENT -->
+
     <main class="dashboard-main">
+
+        <!-- TOPBAR -->
 
         <header class="dashboard-topbar">
 
@@ -76,23 +84,15 @@
 
             </div>
 
-            <a href="dashboard.html" class="topbar-action">Dashboard</a>
+            <a href="dashboard.html" class="topbar-action">
+
+                Dashboard
+
+            </a>
 
         </header>
 
-        <section class="transactions-notice">
-
-            <strong>Demo transaction history</strong>
-
-            <p>
-
-                These are sample records for interface testing. They are not
-
-                actual payments or bank transactions.
-
-            </p>
-
-        </section>
+        <!-- TRANSACTION SUMMARY -->
 
         <section class="transaction-summary">
 
@@ -100,7 +100,7 @@
 
                 <span>Total records</span>
 
-                <strong id="transaction-total">6</strong>
+                <strong id="transaction-total">0</strong>
 
             </article>
 
@@ -108,7 +108,7 @@
 
                 <span>Completed</span>
 
-                <strong id="transaction-completed">4</strong>
+                <strong id="transaction-completed">0</strong>
 
             </article>
 
@@ -116,11 +116,13 @@
 
                 <span>Pending</span>
 
-                <strong id="transaction-pending">1</strong>
+                <strong id="transaction-pending">0</strong>
 
             </article>
 
         </section>
+
+        <!-- TRANSACTION PANEL -->
 
         <section class="transactions-panel">
 
@@ -128,21 +130,25 @@
 
                 <div>
 
-                    <p class="section-eyebrow">YOUR ACTIVITY</p>
+                    <p class="section-eyebrow">ACCOUNT ACTIVITY</p>
 
                     <h2>Recent transactions</h2>
 
                 </div>
 
-                <span class="transaction-demo-label">DEMO DATA</span>
-
             </div>
+
+            <!-- SEARCH AND FILTERS -->
 
             <div class="transaction-controls">
 
                 <div class="transaction-search">
 
-                    <label for="transaction-search">Search</label>
+                    <label for="transaction-search">
+
+                        Search
+
+                    </label>
 
                     <input
 
@@ -158,7 +164,11 @@
 
                 <div class="transaction-filter">
 
-                    <label for="transaction-type-filter">Type</label>
+                    <label for="transaction-type-filter">
+
+                        Type
+
+                    </label>
 
                     <select id="transaction-type-filter">
 
@@ -178,7 +188,11 @@
 
                 <div class="transaction-filter">
 
-                    <label for="transaction-status-filter">Status</label>
+                    <label for="transaction-status-filter">
+
+                        Status
+
+                    </label>
 
                     <select id="transaction-status-filter">
 
@@ -195,6 +209,8 @@
                 </div>
 
             </div>
+
+            <!-- TRANSACTION TABLE -->
 
             <div class="transaction-table-wrapper">
 
@@ -222,243 +238,13 @@
 
                     <tbody id="transactions-table-body">
 
-                        <tr
+                        <tr>
 
-                            data-type="deposit"
+                            <td colspan="6">
 
-                            data-status="completed"
-
-                            data-search="salary payment deposit demo salary"
-
-                            data-name="Salary payment"
-
-                            data-reference="GF-DEMO-1001"
-
-                            data-date="12 Dec 2026"
-
-                            data-amount="+ USD 2,500.00"
-
-                            data-description="Sample deposit record"
-
-                        >
-
-                            <td>
-
-                                <strong>Salary payment</strong>
-
-                                <small>Deposit</small>
+                                Loading transactions...
 
                             </td>
-
-                            <td>GF-DEMO-1001</td>
-
-                            <td>12 Dec 2026</td>
-
-                            <td class="amount-positive">+ USD 2,500.00</td>
-
-                            <td><span class="transaction-status completed">Completed</span></td>
-
-                            <td><button class="transaction-view-btn" type="button">View</button></td>
-
-                        </tr>
-
-                        <tr
-
-                            data-type="transfer"
-
-                            data-status="completed"
-
-                            data-search="james wilson international transfer demo"
-
-                            data-name="Transfer to James Wilson"
-
-                            data-reference="GF-DEMO-1002"
-
-                            data-date="11 Dec 2026"
-
-                            data-amount="- USD 350.00"
-
-                            data-description="Sample international transfer record"
-
-                        >
-
-                            <td>
-
-                                <strong>Transfer to James Wilson</strong>
-
-                                <small>Transfer</small>
-
-                            </td>
-
-                            <td>GF-DEMO-1002</td>
-
-                            <td>11 Dec 2026</td>
-
-                            <td class="amount-negative">- USD 350.00</td>
-
-                            <td><span class="transaction-status completed">Completed</span></td>
-
-                            <td><button class="transaction-view-btn" type="button">View</button></td>
-
-                        </tr>
-
-                        <tr
-
-                            data-type="payment"
-
-                            data-status="completed"
-
-                            data-search="online subscription payment demo"
-
-                            data-name="Online subscription"
-
-                            data-reference="GF-DEMO-1003"
-
-                            data-date="10 Dec 2026"
-
-                            data-amount="- GBP 25.00"
-
-                            data-description="Sample online payment record"
-
-                        >
-
-                            <td>
-
-                                <strong>Online subscription</strong>
-
-                                <small>Payment</small>
-
-                            </td>
-
-                            <td>GF-DEMO-1003</td>
-
-                            <td>10 Dec 2026</td>
-
-                            <td class="amount-negative">- GBP 25.00</td>
-
-                            <td><span class="transaction-status completed">Completed</span></td>
-
-                            <td><button class="transaction-view-btn" type="button">View</button></td>
-
-                        </tr>
-
-                        <tr
-
-                            data-type="withdrawal"
-
-                            data-status="pending"
-
-                            data-search="bank withdrawal demo"
-
-                            data-name="Bank withdrawal"
-
-                            data-reference="GF-DEMO-1004"
-
-                            data-date="09 Dec 2026"
-
-                            data-amount="- NGN 50,000.00"
-
-                            data-description="Sample withdrawal record awaiting review"
-
-                        >
-
-                            <td>
-
-                                <strong>Bank withdrawal</strong>
-
-                                <small>Withdrawal</small>
-
-                            </td>
-
-                            <td>GF-DEMO-1004</td>
-
-                            <td>09 Dec 2026</td>
-
-                            <td class="amount-negative">- NGN 50,000.00</td>
-
-                            <td><span class="transaction-status pending">Pending</span></td>
-
-                            <td><button class="transaction-view-btn" type="button">View</button></td>
-
-                        </tr>
-
-                        <tr
-
-                            data-type="deposit"
-
-                            data-status="completed"
-
-                            data-search="wallet funding deposit demo"
-
-                            data-name="Wallet funding"
-
-                            data-reference="GF-DEMO-1005"
-
-                            data-date="08 Dec 2026"
-
-                            data-amount="+ EUR 800.00"
-
-                            data-description="Sample wallet funding record"
-
-                        >
-
-                            <td>
-
-                                <strong>Wallet funding</strong>
-
-                                <small>Deposit</small>
-
-                            </td>
-
-                            <td>GF-DEMO-1005</td>
-
-                            <td>08 Dec 2026</td>
-
-                            <td class="amount-positive">+ EUR 800.00</td>
-
-                            <td><span class="transaction-status completed">Completed</span></td>
-
-                            <td><button class="transaction-view-btn" type="button">View</button></td>
-
-                        </tr>
-
-                        <tr
-
-                            data-type="transfer"
-
-                            data-status="failed"
-
-                            data-search="international transfer demo failed"
-
-                            data-name="International transfer"
-
-                            data-reference="GF-DEMO-1006"
-
-                            data-date="07 Dec 2026"
-
-                            data-amount="- USD 120.00"
-
-                            data-description="Sample transfer record marked as failed"
-
-                        >
-
-                            <td>
-
-                                <strong>International transfer</strong>
-
-                                <small>Transfer</small>
-
-                            </td>
-
-                            <td>GF-DEMO-1006</td>
-
-                            <td>07 Dec 2026</td>
-
-                            <td class="amount-negative">- USD 120.00</td>
-
-                            <td><span class="transaction-status failed">Failed</span></td>
-
-                            <td><button class="transaction-view-btn" type="button">View</button></td>
 
                         </tr>
 
@@ -468,23 +254,59 @@
 
             </div>
 
-            <p id="transaction-empty" class="transaction-empty" hidden>
+            <!-- EMPTY STATE -->
+
+            <p
+
+                id="transaction-empty"
+
+                class="transaction-empty"
+
+                hidden
+
+            >
 
                 No transactions match your search or filters.
 
             </p>
 
+            <!-- TABLE FOOTER -->
+
             <div class="transaction-footer">
 
-                <span id="transaction-results-count">Showing 6 demo records</span>
+                <span id="transaction-results-count">
 
-                <button type="button" id="transaction-reset">Reset filters</button>
+                    Loading transactions...
+
+                </span>
+
+                <button
+
+                    type="button"
+
+                    id="transaction-reset"
+
+                >
+
+                    Reset filters
+
+                </button>
 
             </div>
 
         </section>
 
-        <section class="transaction-details-panel" id="transaction-details" hidden>
+        <!-- TRANSACTION DETAILS -->
+
+        <section
+
+            class="transaction-details-panel"
+
+            id="transaction-details"
+
+            hidden
+
+        >
 
             <div class="transactions-heading">
 
@@ -496,7 +318,15 @@
 
                 </div>
 
-                <button type="button" id="transaction-close" class="transaction-close-btn">
+                <button
+
+                    type="button"
+
+                    id="transaction-close"
+
+                    class="transaction-close-btn"
+
+                >
 
                     Close
 
@@ -504,29 +334,49 @@
 
             </div>
 
-            <div id="transaction-details-content" class="transaction-details-grid"></div>
+            <div
 
-            <p class="transaction-detail-note">
+                id="transaction-details-content"
 
-                This is a sample transaction record, not proof of an actual payment.
+                class="transaction-details-grid"
 
-            </p>
+            ></div>
 
         </section>
 
-        <div class="transaction-toast" id="transaction-toast"
+        <!-- TOAST -->
 
-             role="status" aria-live="polite"></div>
+        <div
+
+            class="transaction-toast"
+
+            id="transaction-toast"
+
+            role="status"
+
+            aria-live="polite"
+
+        ></div>
+
+        <!-- FOOTER -->
 
         <footer class="dashboard-footer">
 
-            <p>© <span id="transactions-year"></span> Global Fintech. Demo interface.</p>
+            <p>
+
+                © <span id="transactions-year"></span>
+
+                Global Fintech.
+
+            </p>
 
         </footer>
 
     </main>
 
 </div>
+
+<!-- JAVASCRIPT -->
 
 <script src="../js/dashboard.js"></script>
 

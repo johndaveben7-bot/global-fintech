@@ -1,489 +1,253 @@
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="description" content="Manage your Global Fintech demonstration wallets.">
-
+    <meta name="description" content="Manage your Global Fintech currency accounts.">
     <title>My Wallets | Global Fintech</title>
-
+    <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/dashboard.css">
-
-    <script src="../js/dashboard.js" defer></script>
-
+    <link rel="stylesheet" href="../css/responsive.css">
+    <script src="../js/wallets.js" defer></script>
 </head>
 
-<body>
-
+<body class="dashboard-body">
 <div class="dashboard-layout">
 
-    <aside class="sidebar" id="sidebar">
-
-        <a href="../index.html" class="brand">
-
-            <span class="brand-icon">G</span>
-
-            <span>GLOBAL FINTECH</span>
-
-        </a>
-
-        <div class="sidebar-label">MENU</div>
+    <aside class="dashboard-sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <span class="brand-mark">G</span>
+            <span>GLOBAL <strong>FINTECH</strong></span>
+        </div>
 
         <nav class="sidebar-nav">
-
-            <a href="dashboard.html" class="nav-link"><span>▦</span> Dashboard</a>
-
-            <a href="wallets.html" class="nav-link active"><span>▣</span> My Wallets</a>
-
-            <a href="transfers.html" class="nav-link"><span>⇄</span> Transfers</a>
-
-            <a href="withdrawals.html" class="nav-link"><span>↗</span> Withdrawals</a>
-
-            <a href="transactions.html" class="nav-link"><span>⇅</span> Transactions</a>
-
-            <div class="sidebar-label secondary-label">GENERAL</div>
-
-            <a href="support.html" class="nav-link"><span>◉</span> Help & Support</a>
-
-            <a href="#" class="nav-link" data-wallet-notice="Settings"><span>⚙</span> Settings</a>
-
+            <a href="dashboard.html">Dashboard</a>
+            <a href="wallets.html" class="active">My Wallets</a>
+            <a href="transfers.html">Transfers</a>
+            <a href="withdrawals.html">Withdrawals</a>
+            <a href="transactions.html">Transactions</a>
+            <a href="support.html">Customer Support</a>
         </nav>
 
         <div class="sidebar-bottom">
-
-            <div class="demo-account">
-
-                <span class="demo-dot"></span>
-
-                DEMO ACCOUNT
-
-            </div>
-
-            <a href="login.html" class="nav-link logout-link"><span>↪</span> Sign Out</a>
-
+            <a href="../index.html">Back to Home</a>
+            <a href="login.html" id="sign-out">Sign Out</a>
         </div>
-
     </aside>
 
-    <main class="main-content">
-
-        <header class="topbar">
-
-            <div class="topbar-left">
-
-                <button class="menu-toggle" id="menu-toggle"
-
-                    aria-label="Toggle navigation" aria-expanded="false">☰</button>
-
-                <div>
-
-                    <p class="topbar-date" id="current-date"></p>
-
-                    <h2>My Wallets</h2>
-
-                </div>
-
+    <main class="dashboard-main">
+        <header class="dashboard-topbar">
+            <div>
+                <p class="topbar-eyebrow">ACCOUNT MANAGEMENT</p>
+                <h1>My Wallets</h1>
+                <p class="topbar-subtitle">
+                    View and manage your currency accounts.
+                </p>
             </div>
 
-            <div class="topbar-right">
-
-                <button class="notification-button"
-
-                    data-wallet-notice="Notifications" aria-label="Notifications">♧</button>
-
-                <div class="profile">
-
-                    <div class="avatar">DJ</div>
-
-                    <div class="profile-info">
-
-                        <strong>David John</strong>
-
-                        <span>Personal Account</span>
-
-                    </div>
-
-                </div>
-
-            </div>
-
+            <a href="dashboard.html" class="topbar-action">Dashboard</a>
         </header>
 
         <section class="dashboard-body wallet-page">
 
             <div class="wallet-page-heading">
-
                 <div>
-
-                    <p class="eyebrow">ACCOUNT MANAGEMENT</p>
-
-                    <h1>Manage your wallets</h1>
-
-                    <p>View your currency balances and wallet information.</p>
-
+                    <p class="eyebrow">ACCOUNT OVERVIEW</p>
+                    <h1>Your currency accounts</h1>
+                    <p>View your available account balances and details.</p>
                 </div>
 
-                <button class="wallet-primary-button" id="open-wallet-modal">
-
-                    + Add New Wallet
-
+                <button
+                    type="button"
+                    class="wallet-secondary-button"
+                    id="open-funding-request"
+                >
+                    + Add Money
                 </button>
-
             </div>
 
             <div class="wallet-summary-grid">
-
                 <article class="wallet-summary-card">
-
-                    <span>Total wallets</span>
-
-                    <h2 id="wallet-count">4</h2>
-
-                    <small>Demo currency wallets</small>
-
+                    <span>Total accounts</span>
+                    <h2 id="wallet-count">—</h2>
+                    <small>Currency accounts</small>
                 </article>
 
                 <article class="wallet-summary-card">
-
                     <span>Available currencies</span>
-
-                    <h2>6</h2>
-
-                    <small>Supported in this demonstration</small>
-
+                    <h2 id="currency-count">—</h2>
+                    <small>Supported currencies</small>
                 </article>
 
                 <article class="wallet-summary-card">
-
                     <span>Account status</span>
-
-                    <h2 class="wallet-status-text">Demo</h2>
-
-                    <small>Not connected to real funds</small>
-
+                    <h2 class="wallet-status-text" id="account-status">—</h2>
+                    <small>Account availability</small>
                 </article>
-
             </div>
 
             <section class="wallet-balance-overview">
-
                 <div>
-
-                    <span>Primary demonstration wallet</span>
-
-                    <h2>USD Wallet</h2>
-
-                    <p>Sample wallet reference: GF-USD-DEMO-001</p>
-
+                    <span>Primary account</span>
+                    <h2>USD Account</h2>
+                    <p id="primary-wallet-reference">
+                        Loading account reference...
+                    </p>
                 </div>
 
                 <div class="primary-wallet-amount">
-
-                    <span>Illustrative balance</span>
-
-                    <strong id="primary-wallet-balance">$8,250.00</strong>
-
+                    <span>Available balance</span>
+                    <strong id="primary-wallet-balance">Loading...</strong>
                 </div>
-
             </section>
 
             <section class="wallet-list-section">
-
                 <div class="wallet-list-heading">
-
                     <div>
-
-                        <h2>Your currency wallets</h2>
-
-                        <p>Each wallet represents a separate currency balance.</p>
-
+                        <h2>Your currency accounts</h2>
+                        <p>Each account maintains a separate currency balance.</p>
                     </div>
-
                 </div>
 
                 <div class="wallet-controls">
+                    <input
+                        type="search"
+                        id="wallet-search"
+                        placeholder="Search currency or account..."
+                        aria-label="Search accounts"
+                    >
 
-                    <input type="search" id="wallet-search"
-
-                        placeholder="Search currency or wallet..."
-
-                        aria-label="Search wallets">
-
-                    <select id="wallet-filter" aria-label="Filter wallets">
-
+                    <select id="wallet-filter" aria-label="Filter accounts">
                         <option value="all">All currencies</option>
-
                         <option value="USD">US Dollar (USD)</option>
-
                         <option value="EUR">Euro (EUR)</option>
-
                         <option value="GBP">British Pound (GBP)</option>
-
                         <option value="NGN">Nigerian Naira (NGN)</option>
-
-                        <option value="CAD">Canadian Dollar (CAD)</option>
-
-                        <option value="AUD">Australian Dollar (AUD)</option>
-
                     </select>
 
-                    <button class="wallet-secondary-button" id="wallet-visibility">
-
+                    <button
+                        class="wallet-secondary-button"
+                        id="wallet-visibility"
+                        type="button"
+                    >
                         Hide balances
-
                     </button>
-
                 </div>
 
                 <div class="wallet-management-grid" id="wallet-management-grid">
-
-                    <article class="managed-wallet" data-currency="USD"
-
-                        data-balance="8250">
-
-                        <div class="managed-wallet-top">
-
-                            <span class="currency-icon usd">$</span>
-
-                            <span class="wallet-code">USD</span>
-
-                        </div>
-
-                        <h3>US Dollar</h3>
-
-                        <p>United States Dollar</p>
-
-                        <strong class="managed-balance">$8,250.00</strong>
-
-                        <div class="managed-wallet-footer">
-
-                            <span>GF-USD-DEMO-001</span>
-
-                            <button data-wallet-details="USD">Details →</button>
-
-                        </div>
-
-                    </article>
-
-                    <article class="managed-wallet" data-currency="EUR"
-
-                        data-balance="2100">
-
-                        <div class="managed-wallet-top">
-
-                            <span class="currency-icon eur">€</span>
-
-                            <span class="wallet-code">EUR</span>
-
-                        </div>
-
-                        <h3>Euro</h3>
-
-                        <p>European Union Euro</p>
-
-                        <strong class="managed-balance">€2,100.00</strong>
-
-                        <div class="managed-wallet-footer">
-
-                            <span>GF-EUR-DEMO-002</span>
-
-                            <button data-wallet-details="EUR">Details →</button>
-
-                        </div>
-
-                    </article>
-
-                    <article class="managed-wallet" data-currency="GBP"
-
-                        data-balance="1650">
-
-                        <div class="managed-wallet-top">
-
-                            <span class="currency-icon gbp">£</span>
-
-                            <span class="wallet-code">GBP</span>
-
-                        </div>
-
-                        <h3>British Pound</h3>
-
-                        <p>United Kingdom Pound</p>
-
-                        <strong class="managed-balance">£1,650.00</strong>
-
-                        <div class="managed-wallet-footer">
-
-                            <span>GF-GBP-DEMO-003</span>
-
-                            <button data-wallet-details="GBP">Details →</button>
-
-                        </div>
-
-                    </article>
-
-                    <article class="managed-wallet" data-currency="NGN"
-
-                        data-balance="750000">
-
-                        <div class="managed-wallet-top">
-
-                            <span class="currency-icon ngn">₦</span>
-
-                            <span class="wallet-code">NGN</span>
-
-                        </div>
-
-                        <h3>Nigerian Naira</h3>
-
-                        <p>Nigeria Naira</p>
-
-                        <strong class="managed-balance">₦750,000.00</strong>
-
-                        <div class="managed-wallet-footer">
-
-                            <span>GF-NGN-DEMO-004</span>
-
-                            <button data-wallet-details="NGN">Details →</button>
-
-                        </div>
-
-                    </article>
-
+                    <p>Loading your accounts...</p>
                 </div>
 
                 <p class="wallet-empty-state" id="wallet-empty-state" hidden>
-
-                    No wallets match your search.
-
+                    No accounts match your search.
                 </p>
-
             </section>
 
             <div class="wallet-information">
-
                 <span class="information-icon">ⓘ</span>
-
                 <div>
-
-                    <strong>About your wallets</strong>
-
+                    <strong>Account information</strong>
                     <p>
-
-                        These are illustrative wallet records for the development
-
-                        environment. They do not represent real bank accounts,
-
-                        deposits, withdrawable funds or exchangeable balances.
-
+                        Balances are displayed separately in their respective
+                        currencies.
                     </p>
-
+                    <small>Sandbox account — balances and funding approvals are simulated.</small>
                 </div>
-
             </div>
 
             <footer class="dashboard-footer">
-
-                <p>© <span id="footer-year"></span> Global Fintech.</p>
-
-                <p>Demonstration environment.</p>
-
+                <p>©️ <span id="footer-year"></span> Global Fintech.</p>
             </footer>
 
         </section>
-
     </main>
-
 </div>
 
 <div class="sidebar-overlay" id="sidebar-overlay"></div>
 
-<!-- ADD WALLET MODAL -->
-
-<div class="wallet-modal" id="wallet-modal"
-
-    role="dialog" aria-modal="true" aria-labelledby="wallet-modal-title"
-
-    aria-hidden="true">
-
+<!-- Account details modal -->
+<div
+    class="wallet-modal"
+    id="wallet-details-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="wallet-details-title"
+    aria-hidden="true"
+>
     <div class="wallet-modal-card">
+        <button
+            class="wallet-modal-close"
+            id="close-wallet-details"
+            type="button"
+            aria-label="Close dialog"
+        >×</button>
 
-        <button class="wallet-modal-close" id="close-wallet-modal"
+        <p class="eyebrow">ACCOUNT INFORMATION</p>
+        <h2 id="wallet-details-title">Account details</h2>
+        <div id="wallet-details-content"></div>
+    </div>
+</div>
 
-            aria-label="Close dialog">×</button>
+<!-- Funding request modal -->
+<div
+    class="wallet-modal"
+    id="funding-request-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="funding-request-title"
+    aria-hidden="true"
+>
+    <div class="wallet-modal-card">
+        <button
+            class="wallet-modal-close"
+            id="close-funding-request"
+            type="button"
+            aria-label="Close dialog"
+        >×</button>
 
-        <p class="eyebrow">WALLET MANAGEMENT</p>
+        <p class="eyebrow">ACCOUNT FUNDING</p>
+        <h2 id="funding-request-title">Request funding</h2>
 
-        <h2 id="wallet-modal-title">Add a new wallet</h2>
-
-        <p class="wallet-modal-description">
-
-            Select a currency to create a zero-balance demonstration wallet.
-
+        <p>
+            Submit a funding request for one of your active currency accounts.
         </p>
 
-        <form id="add-wallet-form">
+        <form id="funding-request-form">
+            <div class="form-group">
+                <label for="funding-account">Select account</label>
+                <select id="funding-account" required>
+                    <option value="">Select an account</option>
+                </select>
+            </div>
 
-            <label for="new-wallet-currency">Choose currency</label>
+            <div class="form-group">
+                <label for="funding-amount">Amount</label>
+                <input
+                    type="number"
+                    id="funding-amount"
+                    min="0.01"
+                    max="9999999999999999"
+                    step="0.01"
+                    placeholder="Enter amount"
+                    required
+                >
+            </div>
 
-            <select id="new-wallet-currency" required>
-
-                <option value="">Select currency</option>
-
-                <option value="CAD">Canadian Dollar (CAD)</option>
-
-                <option value="AUD">Australian Dollar (AUD)</option>
-
-            </select>
-
-            <p class="wallet-form-message" id="wallet-form-message"
-
-                role="status"></p>
-
-            <button type="submit" class="wallet-primary-button">
-
-                Create Demo Wallet
-
+            <button type="submit" class="wallet-secondary-button" id="submit-funding-request">
+                Submit funding request
             </button>
 
+            <p id="funding-request-message" role="status" aria-live="polite"></p>
         </form>
 
+        <small>
+            Requests remain pending until reviewed. Submitting a request does
+            not immediately add a balance.
+        </small>
     </div>
-
 </div>
 
-<!-- WALLET DETAILS MODAL -->
-
-<div class="wallet-modal" id="wallet-details-modal"
-
-    role="dialog" aria-modal="true" aria-labelledby="wallet-details-title"
-
-    aria-hidden="true">
-
-    <div class="wallet-modal-card">
-
-        <button class="wallet-modal-close" id="close-wallet-details"
-
-            aria-label="Close dialog">×</button>
-
-        <p class="eyebrow">WALLET INFORMATION</p>
-
-        <h2 id="wallet-details-title">Wallet details</h2>
-
-        <div id="wallet-details-content"></div>
-
-    </div>
-
-</div>
-
-<div class="toast" id="dashboard-toast" role="status"
-
-    aria-live="polite"></div>
+<div class="toast" id="dashboard-toast" role="status" aria-live="polite"></div>
 
 </body>
-
 </html>

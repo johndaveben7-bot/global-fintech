@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Account Settings | GLOBAL FINTECH</title>
+
+    <style>
+
+        * {
+
+            box-sizing: border-box;
+
+            margin: 0;
+
+            padding: 0;
+
+        }
+
+        body {
+
+            font-family: Arial, sans-serif;
+
+            background: #f3f6fb;
+
+            color: #172033;
+
+            min-height: 100vh;
+
+        }
+
+        header {
+
+            background: #102b55;
+
+            color: white;
+
+            padding: 20px 6%;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 15px;
+
+        }
+
+        header h2 {
+
+            font-size: 20px;
+
+        }
+
+        header a {
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+        }
+
+        main {
+
+            width: min(950px, 92%);
+
+            margin: 35px auto;
+
+        }
+
+        .page-heading {
+
+            margin-bottom: 25px;
+
+        }
+
+        .page-heading h1 {
+
+            font-size: 27px;
+
+            margin-bottom: 8px;
+
+        }
+
+        .page-heading p {
+
+            color: #68758a;
+
+            line-height: 1.5;
+
+        }
+
+        .settings-card {
+
+            background: white;
+
+            border: 1px solid #e3e9f2;
+
+            border-radius: 12px;
+
+            padding: 25px;
+
+            margin-bottom: 20px;
+
+            box-shadow: 0 5px 18px rgba(20, 40, 70, 0.04);
+
+        }
+
+        .settings-card h2 {
+
+            font-size: 19px;
+
+            margin-bottom: 7px;
+
+        }
+
+        .card-description {
+
+            color: #718096;
+
+            font-size: 13px;
+
+            margin-bottom: 22px;
+
+            line-height: 1.5;
+
+        }
+
+        .form-grid {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 18px;
+
+        }
+
+        .field {
+
+            margin-bottom: 17px;
+
+        }
+
+        .field.full {
+
+            grid-column: 1 / -1;
+
+        }
+
+        label {
+
+            display: block;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            margin-bottom: 8px;
+
+        }
+
+        input {
+
+            width: 100%;
+
+            padding: 12px;
+
+            border: 1px solid #d6deea;
+
+            border-radius: 7px;
+
+            outline: none;
+
+            font-size: 14px;
+
+        }
+
+        input:focus {
+
+            border-color: #2458a6;
+
+            box-shadow: 0 0 0 3px rgba(36, 88, 166, 0.1);
+
+        }
+
+        button {
+
+            background: #174b91;
+
+            color: white;
+
+            border: none;
+
+            padding: 12px 19px;
+
+            border-radius: 7px;
+
+            cursor: pointer;
+
+            font-weight: 600;
+
+        }
+
+        button:hover {
+
+            background: #10396f;
+
+        }
+
+        button:disabled {
+
+            opacity: 0.6;
+
+            cursor: not-allowed;
+
+        }
+
+        .preference {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 15px;
+
+            padding: 15px 0;
+
+            border-bottom: 1px solid #edf0f5;
+
+        }
+
+        .preference:last-of-type {
+
+            border-bottom: none;
+
+        }
+
+        .preference strong {
+
+            font-size: 14px;
+
+        }
+
+        .preference p {
+
+            font-size: 12px;
+
+            color: #718096;
+
+            margin-top: 5px;
+
+        }
+
+        .preference input {
+
+            width: 19px;
+
+            height: 19px;
+
+            accent-color: #174b91;
+
+            cursor: pointer;
+
+        }
+
+        .security-list {
+
+            display: grid;
+
+            gap: 15px;
+
+        }
+
+        .security-item {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            gap: 15px;
+
+            padding-bottom: 13px;
+
+            border-bottom: 1px solid #edf0f5;
+
+            font-size: 14px;
+
+        }
+
+        .security-item span:first-child {
+
+            color: #718096;
+
+        }
+
+        .security-item span:last-child {
+
+            font-weight: 600;
+
+            text-align: right;
+
+            overflow-wrap: anywhere;
+
+        }
+
+        #settings-message {
+
+            display: none;
+
+            padding: 13px;
+
+            border-radius: 7px;
+
+            margin-bottom: 20px;
+
+            font-size: 14px;
+
+        }
+
+        #settings-message.show {
+
+            display: block;
+
+        }
+
+        #settings-message.success {
+
+            background: #e7f7ed;
+
+            color: #176b39;
+
+        }
+
+        #settings-message.error {
+
+            background: #fff0f0;
+
+            color: #a52b2b;
+
+        }
+
+        .disclosure {
+
+            font-size: 12px;
+
+            color: #718096;
+
+            text-align: center;
+
+            margin: 25px 0;
+
+        }
+
+        @media (max-width: 600px) {
+
+            header {
+
+                padding: 17px 5%;
+
+            }
+
+            main {
+
+                margin-top: 25px;
+
+            }
+
+            .settings-card {
+
+                padding: 19px;
+
+            }
+
+            .form-grid {
+
+                grid-template-columns: 1fr;
+
+                gap: 0;
+
+            }
+
+            .field.full {
+
+                grid-column: auto;
+
+            }
+
+            .security-item {
+
+                font-size: 12px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <h2>GLOBAL FINTECH</h2>
+
+    <a href="dashboard.html">← Back to Dashboard</a>
+
+</header>
+
+<main>
+
+    <div class="page-heading">
+
+        <h1>Account Settings</h1>
+
+        <p>Manage your personal information, password and notification preferences.</p>
+
+    </div>
+
+    <div id="settings-message" role="status" aria-live="polite"></div>
+
+    <!-- PROFILE -->
+
+    <section class="settings-card">
+
+        <h2>Personal Information</h2>
+
+        <p class="card-description">
+
+            Update the information associated with your account.
+
+        </p>
+
+        <form id="profile-form">
+
+            <div class="form-grid">
+
+                <div class="field">
+
+                    <label for="firstName">First Name</label>
+
+                    <input id="firstName" type="text" maxlength="50" required>
+
+                </div>
+
+                <div class="field">
+
+                    <label for="lastName">Last Name</label>
+
+                    <input id="lastName" type="text" maxlength="50" required>
+
+                </div>
+
+                <div class="field full">
+
+                    <label for="email">Email Address</label>
+
+                    <input id="email" type="email" required>
+
+                </div>
+
+            </div>
+
+            <button type="submit" id="profile-button">
+
+                Save Profile
+
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- PASSWORD -->
+
+    <section class="settings-card">
+
+        <h2>Change Password</h2>
+
+        <p class="card-description">
+
+            Verify your current password before choosing a new one.
+
+        </p>
+
+        <form id="password-form">
+
+            <div class="field">
+
+                <label for="currentPassword">Current Password</label>
+
+                <input
+
+                    id="currentPassword"
+
+                    type="password"
+
+                    autocomplete="current-password"
+
+                    required
+
+                >
+
+            </div>
+
+            <div class="field">
+
+                <label for="newPassword">New Password</label>
+
+                <input
+
+                    id="newPassword"
+
+                    type="password"
+
+                    minlength="8"
+
+                    maxlength="72"
+
+                    autocomplete="new-password"
+
+                    required
+
+                >
+
+            </div>
+
+            <div class="field">
+
+                <label for="confirmPassword">Confirm New Password</label>
+
+                <input
+
+                    id="confirmPassword"
+
+                    type="password"
+
+                    minlength="8"
+
+                    maxlength="72"
+
+                    autocomplete="new-password"
+
+                    required
+
+                >
+
+            </div>
+
+            <button type="submit" id="password-button">
+
+                Update Password
+
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- NOTIFICATIONS -->
+
+    <section class="settings-card">
+
+        <h2>Notification Preferences</h2>
+
+        <p class="card-description">
+
+            Choose the notification preferences saved to your account.
+
+        </p>
+
+        <form id="notifications-form">
+
+            <div class="preference">
+
+                <div>
+
+                    <strong>Email Notifications</strong>
+
+                    <p>General account email notification preference.</p>
+
+                </div>
+
+                <input id="emailNotifications" type="checkbox">
+
+            </div>
+
+            <div class="preference">
+
+                <div>
+
+                    <strong>Transaction Notifications</strong>
+
+                    <p>Preferences for transaction-related updates.</p>
+
+                </div>
+
+                <input id="transactionNotifications" type="checkbox">
+
+            </div>
+
+            <div class="preference">
+
+                <div>
+
+                    <strong>Security Notifications</strong>
+
+                    <p>Preferences for account security updates.</p>
+
+                </div>
+
+                <input id="securityNotifications" type="checkbox">
+
+            </div>
+
+            <button type="submit" id="notifications-button" style="margin-top:20px">
+
+                Save Preferences
+
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- SECURITY -->
+
+    <section class="settings-card">
+
+        <h2>Account Security</h2>
+
+        <p class="card-description">
+
+            Review the basic security information associated with your account.
+
+        </p>
+
+        <div class="security-list">
+
+            <div class="security-item">
+
+                <span>Account ID</span>
+
+                <span id="account-id">Loading...</span>
+
+            </div>
+
+            <div class="security-item">
+
+                <span>Account Role</span>
+
+                <span id="account-role">Loading...</span>
+
+            </div>
+
+            <div class="security-item">
+
+                <span>Account Status</span>
+
+                <span id="account-status">Loading...</span>
+
+            </div>
+
+            <div class="security-item">
+
+                <span>Member Since</span>
+
+                <span id="account-created">Loading...</span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="../js/settings.js" defer></script>
+
+</body>
+
+</html>

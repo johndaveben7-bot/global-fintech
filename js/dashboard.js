@@ -144,12 +144,12 @@ document.addEventListener("DOMContentLoaded", () => {
         }, 3500);
     };
 
-    // Demo action buttons
-    document.querySelectorAll("[data-demo-action]").forEach(button => {
+    // action buttons
+    document.querySelectorAll("[data-action]").forEach(button => {
         button.addEventListener("click", event => {
             event.preventDefault();
 
-            const action = button.dataset.demoAction;
+            const action = button.dataset.Action;
 
             showToast(
                 `${action}: This feature requires backend integration and authorization before it can be used.`
@@ -479,7 +479,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         const walletReference =
-            `GF-${currency}-DEMO-${String(nextWalletNumber).padStart(3, "0")}`;
+            `GF-${currency}-${String(nextWalletNumber).padStart(3, "0")}`;
 
         const card = document.createElement("article");
 
@@ -566,7 +566,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 </div>
 
                 <div class="wallet-detail-row">
-                    <span>Demo reference</span>
+                    <span>Reference</span>
                     <strong>${reference}</strong>
                 </div>
 
@@ -615,7 +615,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const previewSection = document.getElementById("transfer-preview");
     const previewDetails = document.getElementById("transfer-preview-details");
     const editButton = document.getElementById("edit-transfer");
-    const confirmButton = document.getElementById("confirm-demo-transfer");
+    const confirmButton = document.getElementById("confirm-transfer");
     const toast = document.getElementById("transfer-toast");
     const yearElement = document.getElementById("transfer-year");
 
@@ -739,7 +739,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (data.amount > walletBalances[data.sourceCurrency]) {
             showTransferToast(
-                "The amount is above the illustrative demo wallet balance."
+                "The amount is above the illustrative wallet balance."
             );
             return;
         }
@@ -767,8 +767,8 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        const demoReference =
-            "GF-DEMO-" + Date.now().toString().slice(-8);
+        const Reference =
+            "GF-" + Date.now().toString().slice(-8);
 
         const completedAt = new Date().toLocaleString();
 
@@ -776,31 +776,22 @@ document.addEventListener("DOMContentLoaded", function () {
             "beforeend",
             `
                 <div class="transfer-preview-item">
-                    <span>Demo reference</span>
-                    <strong>${escapeTransferHTML(demoReference)}</strong>
+                    <span>Reference</span>
+                    <strong>${escapeTransferHTML(Reference)}</strong>
                 </div>
 
                 <div class="transfer-preview-item">
                     <span>Preview created</span>
                     <strong>${escapeTransferHTML(completedAt)}</strong>
                 </div>
-
-                <div class="transfer-preview-item">
-                    <span>Demo status</span>
-                    <strong>Preview created — not sent</strong>
-                </div>
             `
         );
 
         confirmButton.disabled = true;
-        confirmButton.textContent = "Demo preview created";
+        confirmButton.textContent = "preview created";
 
         confirmButton.style.opacity = "0.65";
         confirmButton.style.cursor = "not-allowed";
-
-        showTransferToast(
-            "Demo preview created successfully. No money was moved."
-        );
     });
 
 });
@@ -828,7 +819,7 @@ document.addEventListener("DOMContentLoaded", function () {
         yearElement.textContent = new Date().getFullYear();
     }
 
-    const demoBalances = {
+    const Balances = {
         USD: 12450,
         EUR: 4200,
         GBP: 3800,
@@ -912,8 +903,8 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        if (data.amount > demoBalances[data.currency]) {
-            notify("Amount exceeds the illustrative demo wallet balance.");
+        if (data.amount >Balances[data.currency]) {
+            notify("Amount exceeds the illustrative wallet balance.");
             return;
         }
 
@@ -940,12 +931,11 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        const reference = "GF-WD-DEMO-" +
+        const reference = "GF-WD-" +
             Date.now().toString().slice(-8);
 
         reviewDetails.insertAdjacentHTML("beforeend", `
             <div class="withdrawal-review-item">
-                <span>Demo reference</span>
                 <strong>${safeText(reference)}</strong>
             </div>
 
@@ -958,8 +948,6 @@ document.addEventListener("DOMContentLoaded", function () {
         confirmButton.disabled = true;
         confirmButton.textContent = "Preview created";
         confirmButton.style.opacity = "0.65";
-
-        notify("Demo withdrawal preview created. No money was moved.");
     });
 
 });
@@ -1149,6 +1137,260 @@ document.addEventListener("DOMContentLoaded", function () {
 
         });
 
+    }
+
+});
+
+/* =========================================
+   GLOBAL FINTECH - LIVE CUSTOMER DASHBOARD
+========================================= */
+
+document.addEventListener("DOMContentLoaded", async () => {
+
+    const layout = document.querySelector(".dashboard-layout");
+    if (!layout) return;
+
+    const API_URL = "http://localhost:5000/api";
+    const token = sessionStorage.getItem("authToken");
+
+    if (!token) return;
+
+    const headers = {
+        Authorization: `Bearer ${token}`
+    };
+
+    const symbols = {
+        USD: "$",
+        GBP: "£",
+        EUR: "€",
+        NGN: "₦"
+    };
+
+    const formatMoney = (currency, amount) => {
+        return new Intl.NumberFormat("en-US", {
+            style: "currency",
+            currency,
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        }).format(Number(amount));
+    };
+
+    const balanceElement = document.getElementById("total-balance");
+    const walletCards = document.querySelectorAll(".wallet-card");
+    const transactionList = document.getElementById("transaction-list");
+    const emptyMessage = document.getElementById("empty-transactions");
+
+    let transactions = [];
+
+    try {
+
+        // LOAD REAL CUSTOMER ACCOUNTS
+        const accountResponse = await fetch(
+            `${API_URL}/users/accounts`,
+            { headers }
+        );
+
+        const accountData = await accountResponse.json();
+
+        if (!accountResponse.ok || !accountData.success) {
+            throw new Error(accountData.message || "Unable to load accounts.");
+        }
+
+        const accounts = accountData.accounts;
+
+        // Update wallet balances
+        accounts.forEach(account => {
+
+            const card = [...walletCards].find(
+                item => item.querySelector(".wallet-type")?.textContent.trim()
+                    === account.currency
+            );
+
+            if (!card) return;
+
+            const heading = card.querySelector("h3");
+            const reference = card.querySelector(".wallet-account");
+
+            if (heading) {
+                heading.textContent = formatMoney(
+                    account.currency,
+                    account.balance
+                );
+            }
+
+            if (reference) {
+                reference.textContent =
+                    `${account.status} · Ref: ${account.accountReference.slice(0, 10)}…`;
+            }
+        });
+
+        // Display USD wallet balance only.
+        // Different currencies must not be added together.
+        const usdAccount = accounts.find(
+            account => account.currency === "USD"
+        );
+
+       if (usdAccount && balanceElement) {
+          const usdBalance = Number(usdAccount.balance);
+
+          balanceElement.dataset.balance = usdBalance;
+          balanceElement.textContent = formatMoney("USD", usdBalance);
+
+          const caption = document.querySelector(".balance-caption");
+
+          if (caption) {
+              caption.textContent = "Your USD account balance";
+          }
+        }
+
+        // LOAD REAL CUSTOMER TRANSACTIONS
+        const transactionResponse = await fetch(
+            `${API_URL}/transactions`,
+            { headers }
+        );
+
+        const transactionData = await transactionResponse.json();
+
+        if (!transactionResponse.ok || !transactionData.success) {
+            throw new Error(
+                transactionData.message || "Unable to load transactions."
+            );
+        }
+
+        transactions = transactionData.transactions || [];
+
+        // Remove the old hardcoded sample transactions
+        transactionList.replaceChildren();
+
+        if (transactions.length === 0) {
+            emptyMessage.hidden = false;
+            emptyMessage.textContent = "No transactions yet.";
+        } else {
+
+            transactions.forEach(transaction => {
+
+                const currency = transaction.currency || "USD";
+                const amount = Number(transaction.amount);
+
+                const isIncome = transaction.type === "DEPOSIT";
+
+                const description =
+                    transaction.description ||
+                    transaction.type.replaceAll("_", " ");
+
+                const row = document.createElement("tr");
+
+                row.dataset.type = isIncome ? "income" : "expense";
+
+                const descriptionCell = document.createElement("td");
+                const nameContainer = document.createElement("div");
+                nameContainer.className = "transaction-name";
+
+                const icon = document.createElement("span");
+                icon.className = isIncome
+                    ? "transaction-icon income-icon"
+                    : "transaction-icon expense-icon";
+                icon.textContent = isIncome ? "↓" : "↑";
+
+                const details = document.createElement("span");
+
+                const title = document.createElement("strong");
+                title.textContent = description;
+
+                const subtitle = document.createElement("small");
+                subtitle.textContent =
+                    transaction.recipient
+                        ? `Recipient: ${transaction.recipient}`
+                        : transaction.reference;
+
+                details.append(title, subtitle);
+                nameContainer.append(icon, details);
+                descriptionCell.appendChild(nameContainer);
+
+                const dateCell = document.createElement("td");
+                dateCell.textContent = new Date(
+                    transaction.createdAt
+                ).toLocaleDateString("en-GB");
+
+                const typeCell = document.createElement("td");
+                typeCell.textContent =
+                    transaction.type.replaceAll("_", " ");
+
+                const amountCell = document.createElement("td");
+                amountCell.className = isIncome
+                    ? "amount-positive"
+                    : "amount-negative";
+
+                amountCell.textContent =
+                    `${isIncome ? "+" : "-"}${formatMoney(currency, amount)}`;
+
+                const statusCell = document.createElement("td");
+                const statusBadge = document.createElement("span");
+
+                statusBadge.className =
+                    `status-badge ${transaction.status.toLowerCase()}`;
+
+                statusBadge.textContent = transaction.status;
+
+                statusCell.appendChild(statusBadge);
+
+                row.append(
+                    descriptionCell,
+                    dateCell,
+                    typeCell,
+                    amountCell,
+                    statusCell
+                );
+
+                transactionList.appendChild(row);
+            });
+
+            emptyMessage.hidden = true;
+        }
+
+        // Search and filter the newly loaded transactions
+        const search = document.getElementById("transaction-search");
+        const filter = document.getElementById("transaction-filter");
+
+        const applyFilters = () => {
+
+            const term = search.value.trim().toLowerCase();
+            const selectedType = filter.value;
+
+            let visible = 0;
+
+            transactionList.querySelectorAll("tr").forEach(row => {
+
+                const matchesSearch =
+                    row.textContent.toLowerCase().includes(term);
+
+                const matchesType =
+                    selectedType === "all" ||
+                    row.dataset.type === selectedType;
+
+                row.hidden = !(matchesSearch && matchesType);
+
+                if (!row.hidden) visible++;
+            });
+
+            emptyMessage.hidden = visible !== 0;
+        };
+
+        search?.addEventListener("input", applyFilters);
+        filter?.addEventListener("change", applyFilters);
+
+        console.log("Live customer dashboard connected successfully.");
+
+    } catch (error) {
+
+        console.error("Dashboard API error:", error);
+
+        const caption = document.querySelector(".balance-caption");
+
+        if (caption) {
+            caption.textContent =
+                "Unable to refresh account data. Please try again.";
+        }
     }
 
 });

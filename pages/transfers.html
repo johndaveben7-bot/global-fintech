@@ -8,7 +8,9 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>International Transfers | Global Fintech</title>
+    <meta name="description" content="Manage internal account transfers on Global Fintech.">
+
+    <title>Transfers | Global Fintech</title>
 
     <link rel="stylesheet" href="../css/style.css">
 
@@ -52,7 +54,7 @@
 
                 <a href="../index.html">Back to Home</a>
 
-                <a href="login.html">Sign In</a>
+                <a href="login.html" id="sign-out">Sign Out</a>
 
             </div>
 
@@ -64,13 +66,13 @@
 
                 <div>
 
-                    <p class="topbar-eyebrow">PAYMENTS</p>
+                    <p class="topbar-eyebrow">ACCOUNT SERVICES</p>
 
-                    <h1>International Transfers</h1>
+                    <h1>Internal Transfers</h1>
 
                     <p class="topbar-subtitle">
 
-                        Prepare a transfer preview across currencies.
+                        Transfer funds between Global Fintech customer accounts.
 
                     </p>
 
@@ -80,39 +82,25 @@
 
             </header>
 
-            <section class="transfer-notice">
-
-                <strong>Demo environment</strong>
-
-                <p>
-
-                    This page is for interface testing only. It does not connect
-
-                    to banks, calculate live exchange rates, or move real money.
-
-                </p>
-
-            </section>
-
             <section class="transfer-summary-grid">
 
                 <article class="transfer-summary-card">
 
-                    <span>Available demo wallets</span>
+                    <span>Your accounts</span>
 
-                    <h2>4</h2>
+                    <h2 id="account-count">—</h2>
 
-                    <p>USD · EUR · GBP · NGN</p>
+                    <p>Available currency accounts</p>
 
                 </article>
 
                 <article class="transfer-summary-card">
 
-                    <span>Transfer coverage</span>
+                    <span>Available currencies</span>
 
-                    <h2>Global</h2>
+                    <h2 id="currency-count">—</h2>
 
-                    <p>Country options for interface testing</p>
+                    <p>Based on your accounts</p>
 
                 </article>
 
@@ -120,9 +108,9 @@
 
                     <span>Transfer status</span>
 
-                    <h2>Preview only</h2>
+                    <h2 id="transfer-status">Ready</h2>
 
-                    <p>No payment has been initiated</p>
+                    <p id="transfer-status-note">Waiting for transfer details</p>
 
                 </article>
 
@@ -136,9 +124,9 @@
 
                         <div>
 
-                            <p class="section-eyebrow">NEW PAYMENT</p>
+                            <p class="section-eyebrow">NEW TRANSFER</p>
 
-                            <h2>Send money internationally</h2>
+                            <h2>Send funds to another account</h2>
 
                         </div>
 
@@ -146,35 +134,63 @@
 
                     </div>
 
-                    <form id="international-transfer-form">
+                    <form id="internal-transfer-form">
 
                         <div class="transfer-form-section">
 
-                            <h3>01. Transfer amount</h3>
+                            <h3>01. Source account</h3>
 
                             <div class="transfer-field">
 
-                                <label for="source-wallet">Send from wallet</label>
+                                <label for="source-account">
 
-                                <select id="source-wallet" required>
+                                    Send from account
 
-                                    <option value="">Choose a wallet</option>
+                                </label>
 
-                                    <option value="USD">USD Wallet — $12,450.00 demo balance</option>
+                                <select id="source-account" required>
 
-                                    <option value="EUR">EUR Wallet — €4,200.00 demo balance</option>
-
-                                    <option value="GBP">GBP Wallet — £3,800.00 demo balance</option>
-
-                                    <option value="NGN">NGN Wallet — ₦2,500,000.00 demo balance</option>
+                                    <option value="">Loading your accounts...</option>
 
                                 </select>
+
+                                <small>
+
+                                    Select the account from which the funds will be transferred.
+
+                                </small>
 
                             </div>
 
                             <div class="transfer-field">
 
-                                <label for="transfer-amount">Amount to send</label>
+                                <label for="available-balance">
+
+                                    Available balance
+
+                                </label>
+
+                                <input
+
+                                    type="text"
+
+                                    id="available-balance"
+
+                                    value="—"
+
+                                    readonly
+
+                                >
+
+                            </div>
+
+                            <div class="transfer-field">
+
+                                <label for="transfer-amount">
+
+                                    Amount to transfer
+
+                                </label>
 
                                 <input
 
@@ -192,39 +208,11 @@
 
                                 >
 
-                                <small>Enter an amount in your selected source currency.</small>
+                                <small>
 
-                            </div>
+                                    Transfers are processed in the source account's currency.
 
-                            <div class="transfer-field">
-
-                                <label for="destination-currency">Recipient currency</label>
-
-                                <select id="destination-currency" required>
-
-                                    <option value="">Choose recipient currency</option>
-
-                                    <option value="USD">US Dollar (USD)</option>
-
-                                    <option value="EUR">Euro (EUR)</option>
-
-                                    <option value="GBP">British Pound (GBP)</option>
-
-                                    <option value="NGN">Nigerian Naira (NGN)</option>
-
-                                    <option value="CAD">Canadian Dollar (CAD)</option>
-
-                                    <option value="AUD">Australian Dollar (AUD)</option>
-
-                                    <option value="JPY">Japanese Yen (JPY)</option>
-
-                                    <option value="CHF">Swiss Franc (CHF)</option>
-
-                                    <option value="INR">Indian Rupee (INR)</option>
-
-                                    <option value="ZAR">South African Rand (ZAR)</option>
-
-                                </select>
+                                </small>
 
                             </div>
 
@@ -232,171 +220,35 @@
 
                         <div class="transfer-form-section">
 
-                            <h3>02. Recipient information</h3>
+                            <h3>02. Recipient account</h3>
 
                             <div class="transfer-field">
 
-                                <label for="recipient-name">Recipient full name</label>
+                                <label for="recipient-reference">
+
+                                    Recipient account reference
+
+                                </label>
 
                                 <input
 
                                     type="text"
 
-                                    id="recipient-name"
+                                    id="recipient-reference"
 
-                                    placeholder="Enter recipient's full name"
+                                    placeholder="Enter recipient's account reference"
 
-                                    required
-
-                                >
-
-                            </div>
-
-                            <div class="transfer-field">
-
-                                <label for="recipient-email">Recipient email</label>
-
-                                <input
-
-                                    type="email"
-
-                                    id="recipient-email"
-
-                                    placeholder="example@email.com"
+                                    maxlength="100"
 
                                     required
 
                                 >
 
-                            </div>
+                                <small>
 
-                            <div class="transfer-field">
+                                    Ask the recipient for their Global Fintech account reference.
 
-                                <label for="recipient-country">Destination country</label>
-
-                                <select id="recipient-country" required>
-
-                                    <option value="">Select country</option>
-
-                                    <option value="Nigeria">Nigeria</option>
-
-                                    <option value="United States">United States</option>
-
-                                    <option value="United Kingdom">United Kingdom</option>
-
-                                    <option value="Canada">Canada</option>
-
-                                    <option value="Australia">Australia</option>
-
-                                    <option value="Germany">Germany</option>
-
-                                    <option value="France">France</option>
-
-                                    <option value="India">India</option>
-
-                                    <option value="Japan">Japan</option>
-
-                                    <option value="South Africa">South Africa</option>
-
-                                    <option value="Switzerland">Switzerland</option>
-
-                                </select>
-
-                            </div>
-
-                            <div class="transfer-field">
-
-                                <label for="recipient-bank">Recipient bank name</label>
-
-                                <input
-
-                                    type="text"
-
-                                    id="recipient-bank"
-
-                                    placeholder="Enter bank name"
-
-                                    required
-
-                                >
-
-                            </div>
-
-                            <div class="transfer-field">
-
-                                <label for="recipient-account">Account number / IBAN</label>
-
-                                <input
-
-                                    type="text"
-
-                                    id="recipient-account"
-
-                                    placeholder="Enter account number or IBAN"
-
-                                    required
-
-                                >
-
-                            </div>
-
-                            <div class="transfer-field">
-
-                                <label for="recipient-swift">SWIFT / BIC code (if applicable)</label>
-
-                                <input
-
-                                    type="text"
-
-                                    id="recipient-swift"
-
-                                    placeholder="Enter SWIFT or BIC code"
-
-                                >
-
-                            </div>
-
-                        </div>
-
-                        <div class="transfer-form-section">
-
-                            <h3>03. Payment details</h3>
-
-                            <div class="transfer-field">
-
-                                <label for="transfer-purpose">Transfer purpose</label>
-
-                                <select id="transfer-purpose" required>
-
-                                    <option value="">Select transfer purpose</option>
-
-                                    <option value="Personal">Personal transfer</option>
-
-                                    <option value="Family support">Family support</option>
-
-                                    <option value="Education">Education</option>
-
-                                    <option value="Business">Business payment</option>
-
-                                    <option value="Other">Other</option>
-
-                                </select>
-
-                            </div>
-
-                            <div class="transfer-field">
-
-                                <label for="transfer-reference">Reference / Description</label>
-
-                                <textarea
-
-                                    id="transfer-reference"
-
-                                    rows="3"
-
-                                    placeholder="Add a short payment description (optional)"
-
-                                ></textarea>
+                                </small>
 
                             </div>
 
@@ -406,15 +258,21 @@
 
                             <p>
 
-                                Review all information before creating your demo
-
-                                transfer preview.
+                                Check the account reference and amount before submitting.
 
                             </p>
 
-                            <button type="submit" class="transfer-submit-btn">
+                            <button
 
-                                Review transfer
+                                type="submit"
+
+                                id="review-transfer"
+
+                                class="transfer-submit-btn"
+
+                            >
+
+                                Review Transfer
 
                             </button>
 
@@ -430,13 +288,13 @@
 
                         <span class="info-icon">↗</span>
 
-                        <h3>International payments</h3>
+                        <h3>Account transfers</h3>
 
                         <p>
 
-                            Prepare recipient and payment information in one
+                            Send funds to another Global Fintech account using its
 
-                            place before reviewing your transfer.
+                            account reference.
 
                         </p>
 
@@ -446,13 +304,11 @@
 
                         <span class="info-icon">◎</span>
 
-                        <h3>Currency selection</h3>
+                        <h3>Same currency</h3>
 
                         <p>
 
-                            Choose the currency your recipient is expected
-
-                            to receive. Live conversion is not enabled yet.
+                            The sender and recipient accounts must use the same currency.
 
                         </p>
 
@@ -460,15 +316,15 @@
 
                     <div class="transfer-info-card">
 
-                        <span class="info-icon">⌑</span>
+                        <span class="info-icon">✓</span>
 
-                        <h3>Review before sending</h3>
+                        <h3>Balance validation</h3>
 
                         <p>
 
-                            Always check recipient details and payment
+                            The system checks account ownership, account status
 
-                            information carefully.
+                            and available balance before processing.
 
                         </p>
 
@@ -486,7 +342,7 @@
 
                         <p class="section-eyebrow">TRANSFER REVIEW</p>
 
-                        <h2>Review your transfer details</h2>
+                        <h2>Confirm transfer details</h2>
 
                     </div>
 
@@ -494,29 +350,41 @@
 
                 </div>
 
-                <div id="transfer-preview-details" class="transfer-preview-details"></div>
+                <div
 
-                <div class="transfer-preview-warning">
+                    id="transfer-preview-details"
 
-                    <strong>Important:</strong>
+                    class="transfer-preview-details"
 
-                    This is a demonstration preview. No money will be deducted,
-
-                    no bank will be contacted, and no transfer will be completed.
-
-                </div>
+                ></div>
 
                 <div class="transfer-preview-actions">
 
-                    <button type="button" id="edit-transfer" class="transfer-secondary-btn">
+                    <button
 
-                        Edit details
+                        type="button"
+
+                        id="edit-transfer"
+
+                        class="transfer-secondary-btn"
+
+                    >
+
+                        Edit Details
 
                     </button>
 
-                    <button type="button" id="confirm-demo-transfer" class="transfer-submit-btn">
+                    <button
 
-                        Create demo preview
+                        type="button"
+
+                        id="confirm-transfer"
+
+                        class="transfer-submit-btn"
+
+                    >
+
+                        Confirm Transfer
 
                     </button>
 
@@ -524,11 +392,27 @@
 
             </section>
 
-            <div id="transfer-toast" class="transfer-toast" role="status" aria-live="polite"></div>
+            <div
+
+                id="transfer-toast"
+
+                class="transfer-toast"
+
+                role="status"
+
+                aria-live="polite"
+
+            ></div>
 
             <footer class="dashboard-footer">
 
-                <p>© <span id="transfer-year"></span> Global Fintech. Demo interface.</p>
+                <p>
+
+                    © <span id="transfer-year"></span> Global Fintech.
+
+                    Sandbox environment.
+
+                </p>
 
             </footer>
 
@@ -536,7 +420,7 @@
 
     </div>
 
-    <script src="../js/dashboard.js"></script>
+<script src="../js/transfers.js" defer></script>
 
 </body>
 

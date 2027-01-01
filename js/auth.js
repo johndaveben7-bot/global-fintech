@@ -13,7 +13,6 @@ document.addEventListener("DOMContentLoaded", () => {
             const input = document.getElementById(button.dataset.target);
 
             if (!input) return;
-
             const showing = input.type === "text";
 
             input.type = showing ? "password" : "text";

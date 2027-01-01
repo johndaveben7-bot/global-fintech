@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Manage your Global Fintech account verification.">
+
+    <title>Account Verification | Global Fintech</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <link rel="stylesheet" href="../css/dashboard.css">
+
+</head>
+
+<body>
+
+    <header>
+
+        <h1>Account Verification</h1>
+
+        <p>Submit your verification details and track your account status.</p>
+
+    </header>
+
+    <main class="dashboard-container">
+
+        <section class="dashboard-card">
+
+            <h2>Verification Status</h2>
+
+            <p id="verification-status">Loading verification status...</p>
+
+            <p id="verification-note"></p>
+
+        </section>
+
+        <section class="dashboard-card">
+
+            <h2>Submit Verification Details</h2>
+
+            <form id="verification-form">
+
+                <label for="document-type">Document type</label>
+
+                <select id="document-type" required>
+
+                    <option value="">Select document type</option>
+
+                    <option value="National ID">National ID</option>
+
+                    <option value="International Passport">International Passport</option>
+
+                    <option value="Driver's Licence">Driver's Licence</option>
+
+                    <option value="Voter's Card">Voter's Card</option>
+
+                </select>
+
+                <button type="submit" id="verification-submit">
+
+                    Submit Verification
+
+                </button>
+
+            </form>
+
+            <p id="verification-message" role="status"></p>
+
+        </section>
+
+    </main>
+
+    <script src="../js/verification.js" defer></script>
+
+</body>
+
+</html>
